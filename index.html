@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Glow Core</title>
+<meta name="apple-mobile-web-app-title" content="Glow Core">
+<meta name="application-name" content="Glow Core">
+<meta name="theme-color" content="#ffd9e9">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:17px/1.5 Nunito,system-ui,sans-serif;color:#3d2443;background:radial-gradient(circle at 50% 30%,#fff6fb 0,#ffd9e9 55%,#e3d6ff 100%);display:flex;align-items:center;justify-content:center;padding:24px max(20px,env(safe-area-inset-left)) calc(24px + env(safe-area-inset-bottom))}
+main{max-width:460px;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+img.logo{width:128px;height:128px;border-radius:30px;box-shadow:0 10px 30px rgba(138,28,74,.18);animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{transform:scale(1.05)}}
+h1{font:700 40px/1.05 Fredoka,sans-serif;color:#8a1c4a;margin:6px 0 0}
+p{margin:0;color:#5e3a63;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;border-radius:999px;background:#8a1c4a;color:#fff;font-weight:800;text-decoration:none;font-size:18px;margin-top:6px}
+.card{background:#fff;border-radius:22px;padding:16px 18px;text-align:left;width:100%;display:none}
+.card.on{display:block}
+.card h2{font:600 20px Fredoka,sans-serif;color:#8a1c4a;margin:0 0 6px}
+.card ol{margin:0;padding-left:22px}.card li{margin:6px 0}
+#go{display:none}
+@media(prefers-reduced-motion:reduce){img.logo{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="icon-512.png" alt="">
+  <h1>Glow Core</h1>
+  <p id="go">Abriendo tu entrenamiento…</p>
+  <div id="setup" style="display:contents">
+    <p>Guarda esta página en tu pantalla de inicio y quedará con la esferita brillante. Cada vez que la toques, te lleva directo a tu Glow Core.</p>
+    <div class="card" id="ios"><h2>En iPhone o iPad (Safari)</h2><ol><li>Toca <b>Compartir</b>: el cuadrado con la flecha hacia arriba.</li><li>Toca <b>Agregar a pantalla de inicio</b>.</li><li>Si aparece la opción <b>Abrir como app web</b>, apágala.</li><li>Toca <b>Agregar</b>.</li></ol></div>
+    <div class="card" id="and"><h2>En Android (Chrome)</h2><ol><li>Toca el menú <b>⋮</b> arriba a la derecha.</li><li>Toca <b>Agregar a la pantalla principal</b> (o <b>Instalar app</b>).</li><li>Confirma con <b>Agregar</b>.</li></ol></div>
+    <div class="card" id="pc"><h2>En el computador</h2><ol><li>En Chrome o Edge, abre el menú <b>⋮</b> y elige <b>Guardar y compartir → Crear acceso directo</b> (o <b>Instalar</b>).</li><li>También puedes instalarla con su ícono desde la app de Claude: pestaña <b>Avisos</b> de Glow Core.</li></ol></div>
+    <a class="btn" id="open" href="https://claude.ai/artifact/Hxso5adXkp6sNoo6eLuehw">Abrir Glow Core</a>
+  </div>
+</main>
+<script>
+{
+  const APP='https://claude.ai/artifact/Hxso5adXkp6sNoo6eLuehw';
+  const q=new URLSearchParams(location.search);
+  const ua=navigator.userAgent;
+  const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  if(q.get('go')==='1'||standalone){
+    document.getElementById('setup').style.display='none';
+    document.getElementById('go').style.display='block';
+    setTimeout(()=>location.replace(APP),350);
+  }else{
+    try{history.replaceState(null,'','?go=1')}catch(e){}
+    const id=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document)?'ios':/Android/.test(ua)?'and':'pc';
+    document.getElementById(id).classList.add('on');
+  }
+}
+</script>
+</body>
+</html>
