@@ -1,0 +1,847 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Glow Core//ES
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Glow Core
+BEGIN:VTIMEZONE
+TZID:America/Bogota
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0500
+TZNAME:-05
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:dia1@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261201T180000
+DTEND;TZID=America/Bogota:20261201T183000
+SUMMARY:Día 1: Abdomen plano
+DESCRIPTION:Semana 1 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 1: Abdomen plano
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia2@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261202T180000
+DTEND;TZID=America/Bogota:20261202T183000
+SUMMARY:Día 2: Cardio quema + piernas
+DESCRIPTION:Semana 1 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 2: Cardio quema + piernas
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia3@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261203T180000
+DTEND;TZID=America/Bogota:20261203T183000
+SUMMARY:Día 3: Cintura y oblicuos
+DESCRIPTION:Semana 1 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 3: Cintura y oblicuos
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia4@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261204T180000
+DTEND;TZID=America/Bogota:20261204T183000
+SUMMARY:Día 4: Movilidad activa
+DESCRIPTION:Semana 1 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 4: Movilidad activa
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia5@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261205T180000
+DTEND;TZID=America/Bogota:20261205T183000
+SUMMARY:Día 5: Glúteos y cuerpo completo
+DESCRIPTION:Semana 1 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 5: Glúteos y cuerpo completo
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia6@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261206T180000
+DTEND;TZID=America/Bogota:20261206T183000
+SUMMARY:Día 6: HIIT + reto abdominal
+DESCRIPTION:Semana 1 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 6: HIIT + reto abdominal
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia7@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261207T180000
+DTEND;TZID=America/Bogota:20261207T183000
+SUMMARY:Día 7: Descanso (estiramiento opcional)
+DESCRIPTION:Semana 1 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 7: Descanso (estiramiento opcional)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia8@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261208T180000
+DTEND;TZID=America/Bogota:20261208T183000
+SUMMARY:Día 8: Abdomen plano
+DESCRIPTION:Semana 2 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 8: Abdomen plano
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia9@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261209T180000
+DTEND;TZID=America/Bogota:20261209T183000
+SUMMARY:Día 9: Cardio quema + piernas
+DESCRIPTION:Semana 2 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 9: Cardio quema + piernas
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia10@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261210T180000
+DTEND;TZID=America/Bogota:20261210T183000
+SUMMARY:Día 10: Cintura y oblicuos
+DESCRIPTION:Semana 2 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 10: Cintura y oblicuos
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia11@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261211T180000
+DTEND;TZID=America/Bogota:20261211T183000
+SUMMARY:Día 11: Movilidad activa
+DESCRIPTION:Semana 2 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 11: Movilidad activa
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia12@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261212T180000
+DTEND;TZID=America/Bogota:20261212T183000
+SUMMARY:Día 12: Glúteos y cuerpo completo
+DESCRIPTION:Semana 2 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 12: Glúteos y cuerpo completo
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia13@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261213T180000
+DTEND;TZID=America/Bogota:20261213T183000
+SUMMARY:Día 13: HIIT + reto abdominal
+DESCRIPTION:Semana 2 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 13: HIIT + reto abdominal
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia14@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261214T180000
+DTEND;TZID=America/Bogota:20261214T183000
+SUMMARY:Día 14: Descanso (estiramiento opcional)
+DESCRIPTION:Semana 2 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 14: Descanso (estiramiento opcional)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia15@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261215T180000
+DTEND;TZID=America/Bogota:20261215T183000
+SUMMARY:Día 15: Abdomen plano
+DESCRIPTION:Semana 3 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 15: Abdomen plano
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia16@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261216T180000
+DTEND;TZID=America/Bogota:20261216T183000
+SUMMARY:Día 16: Cardio quema + piernas
+DESCRIPTION:Semana 3 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 16: Cardio quema + piernas
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia17@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261217T180000
+DTEND;TZID=America/Bogota:20261217T183000
+SUMMARY:Día 17: Cintura y oblicuos
+DESCRIPTION:Semana 3 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 17: Cintura y oblicuos
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia18@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261218T180000
+DTEND;TZID=America/Bogota:20261218T183000
+SUMMARY:Día 18: Movilidad activa
+DESCRIPTION:Semana 3 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 18: Movilidad activa
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia19@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261219T180000
+DTEND;TZID=America/Bogota:20261219T183000
+SUMMARY:Día 19: Glúteos y cuerpo completo
+DESCRIPTION:Semana 3 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 19: Glúteos y cuerpo completo
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia20@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261220T180000
+DTEND;TZID=America/Bogota:20261220T183000
+SUMMARY:Día 20: HIIT + reto abdominal
+DESCRIPTION:Semana 3 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 20: HIIT + reto abdominal
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia21@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261221T180000
+DTEND;TZID=America/Bogota:20261221T183000
+SUMMARY:Día 21: Descanso (estiramiento opcional)
+DESCRIPTION:Semana 3 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 21: Descanso (estiramiento opcional)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia22@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261222T180000
+DTEND;TZID=America/Bogota:20261222T183000
+SUMMARY:Día 22: Abdomen plano
+DESCRIPTION:Semana 4 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 22: Abdomen plano
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia23@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261223T180000
+DTEND;TZID=America/Bogota:20261223T183000
+SUMMARY:Día 23: Cardio quema + piernas
+DESCRIPTION:Semana 4 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 23: Cardio quema + piernas
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia24@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261224T180000
+DTEND;TZID=America/Bogota:20261224T183000
+SUMMARY:Día 24: Cintura y oblicuos
+DESCRIPTION:Semana 4 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 24: Cintura y oblicuos
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia25@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261225T180000
+DTEND;TZID=America/Bogota:20261225T183000
+SUMMARY:Día 25: Movilidad activa
+DESCRIPTION:Semana 4 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 25: Movilidad activa
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia26@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261226T180000
+DTEND;TZID=America/Bogota:20261226T183000
+SUMMARY:Día 26: Glúteos y cuerpo completo
+DESCRIPTION:Semana 4 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 26: Glúteos y cuerpo completo
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia27@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261227T180000
+DTEND;TZID=America/Bogota:20261227T183000
+SUMMARY:Día 27: HIIT + reto abdominal
+DESCRIPTION:Semana 4 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 27: HIIT + reto abdominal
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia28@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261228T180000
+DTEND;TZID=America/Bogota:20261228T183000
+SUMMARY:Día 28: Descanso (estiramiento opcional)
+DESCRIPTION:Semana 4 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 28: Descanso (estiramiento opcional)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia29@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261229T180000
+DTEND;TZID=America/Bogota:20261229T183000
+SUMMARY:Día 29: Abdomen plano
+DESCRIPTION:Semana 5 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 29: Abdomen plano
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia30@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261230T180000
+DTEND;TZID=America/Bogota:20261230T183000
+SUMMARY:Día 30: Cardio quema + piernas
+DESCRIPTION:Semana 5 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 30: Cardio quema + piernas
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia31@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261231T180000
+DTEND;TZID=America/Bogota:20261231T183000
+SUMMARY:Día 31: Cintura y oblicuos
+DESCRIPTION:Semana 5 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 31: Cintura y oblicuos
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia32@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20270101T180000
+DTEND;TZID=America/Bogota:20270101T183000
+SUMMARY:Día 32: Movilidad activa
+DESCRIPTION:Semana 5 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 32: Movilidad activa
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia33@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20270102T180000
+DTEND;TZID=America/Bogota:20270102T183000
+SUMMARY:Día 33: Glúteos y cuerpo completo
+DESCRIPTION:Semana 5 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 33: Glúteos y cuerpo completo
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia34@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20270103T180000
+DTEND;TZID=America/Bogota:20270103T183000
+SUMMARY:Día 34: HIIT + reto abdominal
+DESCRIPTION:Semana 5 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 34: HIIT + reto abdominal
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia35@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20270104T180000
+DTEND;TZID=America/Bogota:20270104T183000
+SUMMARY:Día 35: Descanso (estiramiento opcional)
+DESCRIPTION:Semana 5 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 35: Descanso (estiramiento opcional)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia36@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20270105T180000
+DTEND;TZID=America/Bogota:20270105T183000
+SUMMARY:Día 36: Abdomen plano
+DESCRIPTION:Semana 6 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 36: Abdomen plano
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia37@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20270106T180000
+DTEND;TZID=America/Bogota:20270106T183000
+SUMMARY:Día 37: Cardio quema + piernas
+DESCRIPTION:Semana 6 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 37: Cardio quema + piernas
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia38@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20270107T180000
+DTEND;TZID=America/Bogota:20270107T183000
+SUMMARY:Día 38: Cintura y oblicuos
+DESCRIPTION:Semana 6 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 38: Cintura y oblicuos
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia39@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20270108T180000
+DTEND;TZID=America/Bogota:20270108T183000
+SUMMARY:Día 39: Movilidad activa
+DESCRIPTION:Semana 6 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 39: Movilidad activa
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia40@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20270109T180000
+DTEND;TZID=America/Bogota:20270109T183000
+SUMMARY:Día 40: Glúteos y cuerpo completo
+DESCRIPTION:Semana 6 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 40: Glúteos y cuerpo completo
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia41@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20270110T180000
+DTEND;TZID=America/Bogota:20270110T183000
+SUMMARY:Día 41: HIIT + reto abdominal
+DESCRIPTION:Semana 6 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 41: HIIT + reto abdominal
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia42@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20270111T180000
+DTEND;TZID=America/Bogota:20270111T183000
+SUMMARY:Día 42: Descanso (estiramiento opcional)
+DESCRIPTION:Semana 6 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 42: Descanso (estiramiento opcional)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia43@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20270112T180000
+DTEND;TZID=America/Bogota:20270112T183000
+SUMMARY:Día 43: Abdomen plano
+DESCRIPTION:Semana 7 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 43: Abdomen plano
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia44@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20270113T180000
+DTEND;TZID=America/Bogota:20270113T183000
+SUMMARY:Día 44: Cardio quema + piernas
+DESCRIPTION:Semana 7 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 44: Cardio quema + piernas
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia45@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20270114T180000
+DTEND;TZID=America/Bogota:20270114T183000
+SUMMARY:Día 45: Cintura y oblicuos
+DESCRIPTION:Semana 7 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 45: Cintura y oblicuos
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia46@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20270115T180000
+DTEND;TZID=America/Bogota:20270115T183000
+SUMMARY:Día 46: Movilidad activa
+DESCRIPTION:Semana 7 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 46: Movilidad activa
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia47@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20270116T180000
+DTEND;TZID=America/Bogota:20270116T183000
+SUMMARY:Día 47: Glúteos y cuerpo completo
+DESCRIPTION:Semana 7 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 47: Glúteos y cuerpo completo
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia48@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20270117T180000
+DTEND;TZID=America/Bogota:20270117T183000
+SUMMARY:Día 48: HIIT + reto abdominal
+DESCRIPTION:Semana 7 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 48: HIIT + reto abdominal
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia49@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20270118T180000
+DTEND;TZID=America/Bogota:20270118T183000
+SUMMARY:Día 49: Descanso (estiramiento opcional)
+DESCRIPTION:Semana 7 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 49: Descanso (estiramiento opcional)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia50@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20270119T180000
+DTEND;TZID=America/Bogota:20270119T183000
+SUMMARY:Día 50: Abdomen plano
+DESCRIPTION:Semana 8 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 50: Abdomen plano
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia51@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20270120T180000
+DTEND;TZID=America/Bogota:20270120T183000
+SUMMARY:Día 51: Cardio quema + piernas
+DESCRIPTION:Semana 8 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 51: Cardio quema + piernas
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia52@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20270121T180000
+DTEND;TZID=America/Bogota:20270121T183000
+SUMMARY:Día 52: Cintura y oblicuos
+DESCRIPTION:Semana 8 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 52: Cintura y oblicuos
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia53@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20270122T180000
+DTEND;TZID=America/Bogota:20270122T183000
+SUMMARY:Día 53: Movilidad activa
+DESCRIPTION:Semana 8 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 53: Movilidad activa
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia54@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20270123T180000
+DTEND;TZID=America/Bogota:20270123T183000
+SUMMARY:Día 54: Glúteos y cuerpo completo
+DESCRIPTION:Semana 8 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 54: Glúteos y cuerpo completo
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia55@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20270124T180000
+DTEND;TZID=America/Bogota:20270124T183000
+SUMMARY:Día 55: HIIT + reto abdominal
+DESCRIPTION:Semana 8 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 55: HIIT + reto abdominal
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dia56@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20270125T180000
+DTEND;TZID=America/Bogota:20270125T183000
+SUMMARY:Día 56: Descanso (estiramiento opcional)
+DESCRIPTION:Semana 8 de 8. Abre Glow Core y dale al cronómetro. Un check a la vez.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día 56: Descanso (estiramiento opcional)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:aviso0@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261213T090000
+DTEND;TZID=America/Bogota:20261213T093000
+SUMMARY:Pasado mañana te pesas: pasa por una droguería
+DESCRIPTION:En 2 días es tu control. Pésate en la mañana antes de desayunar y ten listas fotos de frente y perfil.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pasado mañana te pesas: pasa por una droguería
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:control0@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261215T090000
+DTEND;TZID=America/Bogota:20261215T093000
+SUMMARY:Día de control: peso, cintura y fotos
+DESCRIPTION:Registra tu peso, la medida de tu cintura y 2 fotos en la app Glow Core.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día de control: peso, cintura y fotos
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:aviso1@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261227T090000
+DTEND;TZID=America/Bogota:20261227T093000
+SUMMARY:Pasado mañana te pesas: pasa por una droguería
+DESCRIPTION:En 2 días es tu control. Pésate en la mañana antes de desayunar y ten listas fotos de frente y perfil.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pasado mañana te pesas: pasa por una droguería
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:control1@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20261229T090000
+DTEND;TZID=America/Bogota:20261229T093000
+SUMMARY:Día de control: peso, cintura y fotos
+DESCRIPTION:Registra tu peso, la medida de tu cintura y 2 fotos en la app Glow Core.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día de control: peso, cintura y fotos
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:aviso2@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20270110T090000
+DTEND;TZID=America/Bogota:20270110T093000
+SUMMARY:Pasado mañana te pesas: pasa por una droguería
+DESCRIPTION:En 2 días es tu control. Pésate en la mañana antes de desayunar y ten listas fotos de frente y perfil.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pasado mañana te pesas: pasa por una droguería
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:control2@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20270112T090000
+DTEND;TZID=America/Bogota:20270112T093000
+SUMMARY:Día de control: peso, cintura y fotos
+DESCRIPTION:Registra tu peso, la medida de tu cintura y 2 fotos en la app Glow Core.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día de control: peso, cintura y fotos
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:aviso3@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20270124T090000
+DTEND;TZID=America/Bogota:20270124T093000
+SUMMARY:Pasado mañana te pesas: pasa por una droguería
+DESCRIPTION:En 2 días es tu control. Pésate en la mañana antes de desayunar y ten listas fotos de frente y perfil.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pasado mañana te pesas: pasa por una droguería
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:control3@reto-cintura-8
+DTSTAMP:20261201T170000Z
+DTSTART;TZID=America/Bogota:20270126T090000
+DTEND;TZID=America/Bogota:20270126T093000
+SUMMARY:Día de control: peso, cintura y fotos
+DESCRIPTION:Registra tu peso, la medida de tu cintura y 2 fotos en la app Glow Core.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Día de control: peso, cintura y fotos
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

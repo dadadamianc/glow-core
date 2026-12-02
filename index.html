@@ -4,61 +4,767 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Glow Core</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Glow Core">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="application-name" content="Glow Core">
 <meta name="theme-color" content="#ffd9e9">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="icon" type="image/svg+xml" href="logo.svg">
-<script>document.write('<link rel="manifest" href="'+(/Android/i.test(navigator.userAgent)?'manifest-android.json':'manifest.json')+'">')</script>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<meta name="description" content="Glow Core: plan gratis de 8 semanas en casa para un abdomen firme y una cintura definida, con cronómetro, animaciones y recordatorios.">
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+
+<script type="application/json" id="claude-artifacts-manifest">{"permissions":["notifications"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{font:17px/1.5 Nunito,system-ui,sans-serif;color:#3d2443;background:radial-gradient(circle at 50% 30%,#fff6fb 0,#ffd9e9 55%,#e3d6ff 100%);display:flex;align-items:center;justify-content:center;padding:24px max(20px,env(safe-area-inset-left)) calc(24px + env(safe-area-inset-bottom))}
-main{max-width:460px;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
-img.logo{width:128px;height:128px;border-radius:30px;box-shadow:0 10px 30px rgba(138,28,74,.18);animation:glow 2.4s ease-in-out infinite}
-@keyframes glow{50%{transform:scale(1.05)}}
-h1{font:700 40px/1.05 Fredoka,sans-serif;color:#8a1c4a;margin:6px 0 0}
-p{margin:0;color:#5e3a63;font-weight:600}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;border-radius:999px;background:#8a1c4a;color:#fff;font-weight:800;text-decoration:none;font-size:18px;margin-top:6px}
-.card{background:#fff;border-radius:22px;padding:16px 18px;text-align:left;width:100%;display:none}
-.card.on{display:block}
-.card h2{font:600 20px Fredoka,sans-serif;color:#8a1c4a;margin:0 0 6px}
-.card ol{margin:0;padding-left:22px}.card li{margin:6px 0}
-#go{display:none}
-@media(prefers-reduced-motion:reduce){img.logo{animation:none}}
+/* VOICE everyday, tierno y motivador: una amiga entrenadora que te celebra cada check
+   IDEA una libreta de bienestar pastel con stickers: días como stickers, logros como medallas
+   PICTURE la figura que entrena sobre su tapete, con la zona que trabaja brillando y la flecha del movimiento
+   COLOUR fondo rosa nube, tinta ciruela, rosa chicle, lila, menta y mantequilla de apoyo
+   TYPE Fredoka (redondeada) + Nunito
+   LAYOUT banda rosa con marcador; debajo el día: figura grande + lista; en celular todo apilado y navegación abajo */
+:root{color-scheme:light;--bur:#8a1c4a;--bg:#fff8fb;--ink:#3d2443;--mut:#86688c;--line:#f3e1ec;--card:#ffeef6;--card2:#f8f0fd;--pink:#ff9cc7;--pinkd:#e2689f;--band:#ffd9e9;--lil:#cdb8ff;--lild:#7a58de;--lilt:#f0e9ff;--mint:#aee9d1;--mintd:#2f9f78;--butter:#ffe39a;--fig:#4a2d52;--fig2:#d9c9f7;--mat:#efe4fb}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;margin:0;font-weight:600}
+h1{font-size:clamp(36px,6vw,52px);font-weight:700}
+h2{font-size:32px}
+h3{font-size:21px}
+p{margin:.4em 0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--lild)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.top{background:var(--band);padding:22px 0 24px;position:relative;overflow:hidden}
+.top .spark{position:absolute;right:-20px;top:-10px;width:min(46vw,420px);height:180px;pointer-events:none}
+.top .row{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end;justify-content:space-between;position:relative}
+.brand{display:flex;gap:14px;align-items:center}
+.logo{width:58px;height:58px;flex:none}
+.hello{font-weight:700;color:var(--mut)}
+.tag{font-weight:600;margin-top:4px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:var(--bg);border-radius:20px;padding:8px 16px;min-width:92px}
+.stat b{display:block;font:700 30px/1.05 Fredoka,sans-serif;color:var(--pinkd)}
+.stat span{font-size:13px;color:var(--mut);font-weight:700}
+.dots{display:grid;grid-template-columns:repeat(28,minmax(0,1fr));gap:4px;margin-top:18px;position:relative}
+.dot{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 1.5px rgba(138,28,74,.25)}
+.dot.d{background:var(--lild)}.dot.r{background:transparent;outline:1.5px dashed var(--mut);outline-offset:-2px;opacity:.6}.dot.t{background:var(--pink);box-shadow:0 0 0 3px var(--bg)}.dot.m{background:#f7c1d6}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0)}
+nav.tabs a{flex:1;max-width:150px;text-align:center;padding:9px 2px 8px;color:var(--mut);text-decoration:none;font-weight:700;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px}
+nav.tabs a svg{width:24px;height:24px}
+nav.tabs a.on{color:var(--pinkd)}
+@media(min-width:861px){body{padding-bottom:0}nav.tabs{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line)}nav.tabs a{flex-direction:row;justify-content:center;gap:8px;font-size:16px;min-height:54px}}
+main{padding:26px 0 40px}
+section.v{display:none}section.v.on{display:block}
+.banner{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-radius:20px;padding:12px 16px;margin-bottom:14px;background:var(--lilt)}
+.banner.w{background:#fff3cf}
+.banner p{flex:1 1 240px;margin:0}
+.btn{border:0;border-radius:999px;padding:12px 22px;font-weight:800;min-height:46px;background:var(--card2);display:inline-flex;align-items:center;gap:8px;justify-content:center;text-decoration:none;color:var(--ink)}
+.btn.p{background:var(--pink);color:#3d2443}
+.btn.b{background:var(--lild);color:#fff}
+.btn.k{background:var(--ink);color:var(--bg)}
+.btn.s{padding:8px 14px;min-height:38px;font-size:14px}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,label.ck:focus-within,.cell:focus-visible,.ex:focus-visible{outline:3px solid var(--lild);outline-offset:2px}
+.btn:active{transform:translateY(1px)}
+.today{display:grid;gap:22px}
+@media(min-width:861px){.today{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}.hero{position:sticky;top:70px}}
+.hero{background:var(--card);border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.hero .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut);font-weight:700}
+.figbox{background:var(--bg);border-radius:22px;aspect-ratio:3/2}
+.figbox svg{width:100%;height:100%;display:block}
+.cap{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);font-weight:700}
+.cap i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+.quote{font-size:17px;font-weight:600}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:700;border-radius:999px;padding:3px 11px;background:var(--card2);color:var(--mut)}
+.chip.o{background:var(--pink);color:#3d2443}
+.chip.l{background:var(--lil);color:#3d2443}
+.chip.m{background:var(--mint);color:#24453a}
+.list{display:flex;flex-direction:column;gap:8px}
+.blk{font-weight:800;font-size:15px;color:var(--mut);margin:14px 0 2px;display:flex;justify-content:space-between}
+label.ck{display:grid;grid-template-columns:30px 84px minmax(0,1fr) auto;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:20px;padding:8px 10px;cursor:pointer;background:var(--bg)}
+label.ck input{position:absolute;opacity:0;pointer-events:none}
+label.ck .box{width:28px;height:28px;border-radius:50%;border:2px solid var(--fig2);display:grid;place-items:center}
+label.ck .box svg{width:18px;height:18px;opacity:0}
+label.ck.on{background:var(--lilt);border-color:transparent}
+label.ck.on .box{background:var(--lild);border-color:var(--lild)}
+label.ck.on .box svg{opacity:1}
+label.ck .th{background:var(--card2);border-radius:14px;aspect-ratio:3/2}
+label.ck .th svg{width:100%;height:100%;display:block}
+label.ck b{display:block;font-weight:800}
+label.ck small{color:var(--mut);font-size:13px;font-weight:600}
+.info{border:0;background:none;color:var(--lild);font-weight:800;padding:6px;min-height:40px}
+.plan{display:flex;flex-direction:column;gap:12px}
+.wk{display:grid;grid-template-columns:130px repeat(7,minmax(0,1fr));gap:6px;align-items:stretch}
+.wk .lab b{font:600 21px Fredoka;display:block}
+.wk .lab span{font-size:13px;color:var(--mut);font-weight:600}
+.cell{border:0;border-radius:16px;padding:8px 6px;text-align:left;background:var(--card2);min-height:72px;display:flex;flex-direction:column;gap:2px;position:relative}
+.cell .n{font:600 20px/1 Fredoka}
+.cell .x{font-size:12px;line-height:1.2;color:var(--mut);font-weight:600}
+.cell.done{background:var(--lil);color:#3d2443}.cell.done .x{color:#4f3a5c}
+.cell.today{box-shadow:inset 0 0 0 3px var(--pink)}
+.cell.miss{background:#ffe3ee}
+.cell.rest{background:transparent;border:1.5px dashed var(--line)}
+.cell .sc{position:absolute;top:6px;right:6px;width:16px;height:16px}
+@media(max-width:700px){.wk{grid-template-columns:repeat(7,minmax(0,1fr))}.wk .lab{grid-column:1/-1;display:flex;gap:10px;align-items:baseline}.cell{min-height:54px;padding:6px 4px}.cell .x{display:none}}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin:14px 0;font-weight:600}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:5px;vertical-align:-2px;margin-right:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.ex{border:0;text-align:left;background:var(--card2);border-radius:24px;padding:10px 10px 14px;display:flex;flex-direction:column;gap:6px}
+.ex .fb{background:var(--bg);border-radius:16px;aspect-ratio:3/2}
+.ex .fb svg{width:100%;height:100%;display:block}
+.ex b{font-size:17px}
+.ex small{color:var(--mut);font-weight:600;font-size:13px;line-height:1.35}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.filters button{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;font-weight:700;min-height:40px}
+.filters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.two{display:grid;gap:22px}
+@media(min-width:861px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.panel{background:var(--card2);border-radius:26px;padding:18px}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:700 13px Nunito;fill:var(--mut);paint-order:stroke;stroke:var(--card2);stroke-width:4px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.bd{text-align:center;padding:12px 8px;border-radius:20px;background:var(--bg);opacity:.5}
+.bd.on{opacity:1}
+.bd svg{width:56px;height:56px}
+.bd b{display:block;font-size:14px}
+.bd small{color:var(--mut);font-size:13px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.ph{background:var(--bg);border-radius:18px;overflow:hidden}
+.ph img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.ph div{padding:6px 8px;font-size:13px;color:var(--mut);display:flex;justify-content:space-between;gap:6px}
+.ph button{border:0;background:none;color:var(--mut);font-size:13px;padding:0}
+.form{display:flex;flex-direction:column;gap:14px}
+.form label{display:flex;flex-direction:column;gap:6px;font-weight:700}
+.form input[type=number],.form input[type=text],.form input[type=time]{font-size:16px;border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:11px 12px;min-height:46px}
+.form .hint{font-weight:500;color:var(--mut);font-size:14px}
+.grid2f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.sw{flex-direction:row!important;align-items:center;justify-content:space-between}
+.sw input{width:22px;height:22px;accent-color:var(--pinkd)}
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.tip{background:var(--card);border-radius:24px;padding:18px}
+.tip h3{margin-bottom:6px}
+.tip .src{font-size:13px;color:var(--mut);margin-top:8px}
+.sci{display:grid;gap:16px}
+.sci article{background:var(--card2);border-radius:26px;padding:20px;display:grid;gap:12px}
+@media(min-width:861px){.sci article{grid-template-columns:64px minmax(0,1fr)}}
+.sci .ico{width:56px;height:56px;border-radius:18px;display:grid;place-items:center}
+.sci .ico svg{width:32px;height:32px}
+.sci .src{font-size:14px;color:var(--mut)}
+.week{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.week div{background:var(--bg);border-radius:18px;padding:12px}
+.week b{font:600 28px/1 Fredoka;color:var(--pinkd);display:block}
+.week span{font-size:13px;color:var(--mut);font-weight:700}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(40,20,45,.45);display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:660px;max-height:92vh;overflow:auto;border-radius:28px 28px 0 0;padding:20px max(4vw,18px) 28px}
+@media(min-width:700px){.modal{align-items:center}.sheet{border-radius:28px}}
+.sheet .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.x{border:0;background:var(--card2);border-radius:50%;width:44px;height:44px;flex:none;font-size:22px;line-height:1}
+.steps{padding-left:22px}.steps li{margin:6px 0}
+.big{background:var(--card);border-radius:22px;aspect-ratio:3/2;margin:6px 0 8px}
+.big svg{width:100%;height:100%;display:block}
+.why{background:var(--lilt);border-radius:18px;padding:12px 14px;margin:12px 0}
+#pl{position:fixed;inset:0;z-index:60;background:var(--bg);display:none;flex-direction:column}
+#pl.on{display:flex}
+#pl.rest{background:var(--lilt)}
+#pl .bar{height:6px;background:var(--line)}#pl .bar i{display:block;height:100%;background:var(--pink);width:0;border-radius:0 6px 6px 0}
+#pl .ph1{display:flex;justify-content:space-between;align-items:center;padding:12px max(4vw,16px);gap:10px}
+#pl .lbl{font-weight:800;font-size:17px;color:var(--mut)}
+#pl .body{flex:1;display:grid;gap:10px;padding:0 max(4vw,16px);grid-template-rows:minmax(0,1fr) auto;max-width:1000px;width:100%;margin:0 auto;overflow:hidden}
+@media(min-width:861px){#pl .body{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:1fr;align-items:center}}
+#pl .fbx{background:var(--card);border-radius:28px;min-height:0;height:100%;display:flex;align-items:center}
+#pl .fbx svg{width:100%;height:100%;max-height:52vh;display:block}
+#pl .side{display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;padding-bottom:8px}
+#pl .ring{position:relative;width:min(38vw,200px);aspect-ratio:1}
+#pl .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+#pl .ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(50px,12vw,80px)/1 Fredoka;font-variant-numeric:tabular-nums}
+#pl h2{font-size:clamp(26px,5vw,38px)}
+#pl .nx{color:var(--mut);font-weight:700}
+#pl .cue{max-width:420px;font-size:16px}
+#pl .ctl{display:flex;gap:12px;justify-content:center;padding:12px 16px calc(16px + env(safe-area-inset-bottom,0))}
+#pl .ctl button{width:64px;height:64px;border-radius:50%;border:0;background:var(--card2);display:grid;place-items:center}
+#pl .ctl button.main{width:76px;height:76px;background:var(--pink);color:#3d2443}
+#pl .ctl svg{width:30px;height:30px}
+.feel{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:95}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:16px;z-index:80;font-weight:700;display:none;max-width:90vw}
+.toast.on{display:block}
+.empty{grid-column:1/-1;color:var(--mut);padding:18px;border:1.5px dashed var(--line);border-radius:20px;text-align:center}
+.sub{color:var(--mut);margin:4px 0 16px;font-weight:600}
+.links{display:flex;flex-direction:column;gap:10px}
+@media(max-width:600px){.week{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.splash{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 38%,#fff7fb 0,#ffd9e9 52%,#e3d6ff 100%);transition:opacity .6s ease,visibility .6s}
+.splash.bye{opacity:0;visibility:hidden}
+.spbox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;max-width:520px}
+.splogo{width:min(46vw,190px);aspect-ratio:1;position:relative;animation:spin-in 1s cubic-bezier(.2,1.5,.4,1) both}
+.splogo svg.lg{width:100%;height:100%;display:block;filter:drop-shadow(0 14px 30px rgba(138,28,74,.25));border-radius:28%}
+.splogo .ring{position:absolute;inset:-14%;border-radius:50%;border:3px dashed rgba(138,28,74,.22);animation:spin 9s linear infinite}
+.splogo svg.spark{position:absolute;width:30px;height:30px;animation:twinkle 1.6s ease-in-out infinite}
+.spbox h1{color:var(--bur);font-size:clamp(32px,8vw,50px);animation:rise .7s .35s both}
+.spbox .who{font:600 clamp(22px,5.5vw,30px) Fredoka;color:var(--bur);animation:rise .7s .5s both}
+.spbox p{color:#5e3a63;font-weight:700;font-size:17px;animation:rise .7s .65s both;margin:0}
+.spbox small{color:#86688c;font-weight:700;animation:rise .7s .9s both}
+@keyframes spin-in{0%{transform:scale(.3) rotate(-30deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes rise{0%{transform:translateY(16px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes twinkle{0%,100%{transform:scale(.6);opacity:.4}50%{transform:scale(1.15);opacity:1}}
+.cel{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 40%,#fff6fb 0,#ffe0ef 45%,#e9dcff 100%)}
+.cel.on{display:flex}
+.celbox{max-width:520px;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}
+.celart{width:min(68vw,260px);aspect-ratio:1;position:relative}
+.celart svg{width:100%;height:100%;overflow:visible}
+.rays{transform-origin:100px 100px;animation:spin 14s linear infinite}
+.medal{transform-origin:100px 100px;animation:bounce 2.4s ease-in-out infinite}
+.fl{position:absolute;animation:float 3.2s ease-in-out infinite}
+.cel h2{font-size:clamp(30px,7vw,44px);color:var(--bur)}
+.cel .big2{font:700 18px Nunito;color:#5e3a63}
+.cel .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.gopts{display:flex;flex-wrap:wrap;gap:8px}
+.gopts button{border:2px solid var(--lil);background:#fff;border-radius:999px;padding:10px 16px;font-weight:800;min-height:46px;color:var(--ink)}
+.gopts button.on{background:var(--bur);border-color:var(--bur);color:#fff}
+.celform{display:flex;flex-direction:column;gap:16px;width:100%;max-width:440px;text-align:left}
+.celform label,.celform .lb{font-weight:800;color:var(--bur);display:flex;flex-direction:column;gap:8px}
+.celform input{font-size:16px;border:2px solid var(--lil);background:#fff;border-radius:14px;padding:11px 12px;min-height:48px;color:var(--ink)}
+.kick{font:700 15px Nunito;color:#fff;background:var(--lild);border-radius:999px;padding:4px 14px}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bounce{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(8deg)}}
+.dev{display:grid;gap:12px}
+.dev details{background:var(--bg);border-radius:20px;padding:4px 16px}
+.dev summary{font:600 19px Fredoka;cursor:pointer;padding:12px 0;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.dev summary::after{content:"+";font-size:24px;color:var(--pinkd)}
+.dev details[open] summary::after{content:"–"}
+.dev ol{padding-left:22px;margin:0 0 14px}.dev li{margin:7px 0}
+.url{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--bg);border-radius:16px;padding:10px 12px}
+.url code{flex:1 1 220px;font-size:14px;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<main>
-  <img class="logo" src="icon-512.png" alt="">
-  <h1>Glow Core</h1>
-  <p id="go">Abriendo tu entrenamiento…</p>
-  <div id="setup" style="display:contents">
-    <p>Guarda esta página en tu pantalla de inicio y quedará con la esferita brillante. Cada vez que la toques, te lleva directo a tu Glow Core.</p>
-    <div class="card" id="ios"><h2>En iPhone o iPad (Safari)</h2><ol><li>Toca <b>Compartir</b>: el cuadrado con la flecha hacia arriba.</li><li>Toca <b>Agregar a pantalla de inicio</b>.</li><li>Si aparece la opción <b>Abrir como app web</b>, apágala.</li><li>Toca <b>Agregar</b>.</li></ol></div>
-    <div class="card" id="and"><h2>En Android (Chrome)</h2><ol><li>Toca el menú <b>⋮</b> arriba a la derecha.</li><li>Toca <b>Instalar app</b> (o <b>Agregar a la pantalla principal</b> → <b>Instalar</b>).</li><li>Confirma con <b>Instalar</b> y espera unos segundos: aparece en tus apps y en la pantalla de inicio.</li></ol></div>
-    <div class="card" id="pc"><h2>En el computador</h2><ol><li>En Chrome o Edge, abre el menú <b>⋮</b> y elige <b>Guardar y compartir → Crear acceso directo</b> (o <b>Instalar</b>).</li><li>También puedes instalarla con su ícono desde la app de Claude: pestaña <b>Avisos</b> de Glow Core.</li></ol></div>
-    <a class="btn" id="open" href="https://claude.ai/artifact/Hxso5adXkp6sNoo6eLuehw">Abrir Glow Core</a>
+<div class="splash" id="splash" role="status" aria-live="polite"><div class="spbox"><div class="splogo"><div class="ring"></div><svg class="lg" viewBox="0 0 256 256" aria-hidden="true"><defs><linearGradient id="spbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3d6ff"/><stop offset="1" stop-color="#ffc6de"/></linearGradient><radialGradient id="sporb" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#fff3f8"/><stop offset=".55" stop-color="#ff9cc7"/><stop offset="1" stop-color="#d9578f"/></radialGradient></defs><rect width="256" height="256" rx="60" fill="url(#spbg)"/><circle cx="128" cy="132" r="80" fill="#fff" opacity=".35"/><circle cx="128" cy="132" r="64" fill="url(#sporb)"/><path d="M128 84c4.5 24 9 28.5 33 33-24 4.5-28.5 9-33 33-4.5-24-9-28.5-33-33 24-4.5 28.5-9 33-33Z" fill="#8a1c4a"/></svg><svg class="spark" style="left:-12%;top:8%" viewBox="0 0 32 32"><path d="M16 2c2 9 4 11 14 14-10 3-12 5-14 14-2-9-4-11-14-14 10-3 12-5 14-14Z" fill="#ffe39a"/></svg><svg class="spark" style="right:-14%;top:-4%;animation-delay:.5s" viewBox="0 0 32 32"><path d="M16 2c2 9 4 11 14 14-10 3-12 5-14 14-2-9-4-11-14-14 10-3 12-5 14-14Z" fill="#cdb8ff"/></svg><svg class="spark" style="right:-6%;bottom:-6%;animation-delay:1s" viewBox="0 0 32 32"><path d="M16 28S4 20 4 12a6 6 0 0 1 12-1 6 6 0 0 1 12 1c0 8-12 16-12 16Z" fill="#ff9cc7"/></svg></div><h1 id="spT">Glow Core</h1><div class="who" id="spW"></div><p id="spS">Tu abdomen firme, un check a la vez</p><small>Toca para entrar</small></div></div>
+<header class="top">
+  <svg class="spark" viewBox="0 0 420 180" aria-hidden="true"><g fill="var(--bur)" opacity=".5"><path id="st" d="M0-14C2-3 3-2 14 0 3 2 2 3 0 14-2 3-3 2-14 0-3-2-2-3 0-14Z" transform="translate(330 46)"/><use href="#st" transform="translate(-90 60) scale(.6)"/><use href="#st" transform="translate(40 92) scale(.8)"/><use href="#st" transform="translate(-30 -16) scale(.45)"/></g><circle cx="380" cy="150" r="70" fill="var(--lil)" opacity=".45"/><circle cx="250" cy="-10" r="50" fill="var(--mint)" opacity=".5"/><circle cx="300" cy="150" r="26" fill="var(--butter)" opacity=".7"/></svg>
+  <div class="wrap">
+    <div class="row">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 256 256" aria-hidden="true"><defs><linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3d6ff"/><stop offset="1" stop-color="#ffc6de"/></linearGradient><radialGradient id="lgorb" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#fff3f8"/><stop offset=".55" stop-color="#ff9cc7"/><stop offset="1" stop-color="#d9578f"/></radialGradient></defs><rect width="256" height="256" rx="60" fill="url(#lgbg)"/><circle cx="128" cy="132" r="80" fill="#fff" opacity=".35"/><circle cx="128" cy="132" r="64" fill="url(#lgorb)"/><path d="M128 84c4.5 24 9 28.5 33 33-24 4.5-28.5 9-33 33-4.5-24-9-28.5-33-33 24-4.5 28.5-9 33-33Z" fill="#8a1c4a"/><path d="M196 46c2.5 12 4.5 14 16 16.5-11.5 2.5-13.5 4.5-16 16.5-2.5-12-4.5-14-16-16.5 11.5-2.5 13.5-4.5 16-16.5Z" fill="#fff"/><path d="M58 52c1.8 8.5 3.2 10 11.5 11.8-8.3 1.8-9.7 3.3-11.5 11.8-1.8-8.5-3.2-10-11.5-11.8 8.3-1.8 9.7-3.3 11.5-11.8Z" fill="#ffe39a"/><circle cx="62" cy="200" r="6" fill="#fff"/></svg>
+        <div>
+          <div class="hello" id="hello">Hola</div>
+          <h1>Glow Core</h1>
+          <div class="tag" id="phaseLine"></div>
+        </div>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="dots" id="dots" aria-label="Progreso de los 56 días"></div>
   </div>
+</header>
+<nav class="tabs" id="tabs">
+  <a href="#hoy" data-v="hoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Hoy</a>
+  <a href="#plan" data-v="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Plan</a>
+  <a href="#progreso" data-v="progreso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 19l5-6 4 3 7-9"/><path d="M15 7h5v5"/></svg>Progreso</a>
+  <a href="#ejercicios" data-v="ejercicios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="14" cy="4.5" r="2"/><path d="M13 8l-4 4 4 3-2 6M13 8l4 4 3-1M9 12l-4 1"/></svg>Ejercicios</a>
+  <a href="#ciencia" data-v="ciencia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7 15h10"/></svg>Ciencia</a>
+  <a href="#ajustes" data-v="ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg>Avisos</a>
+</nav>
+<main class="wrap">
+  <section class="v" id="v-hoy"></section>
+  <section class="v" id="v-plan">
+    <h2>Tu plan de 8 semanas</h2>
+    <p class="sub">Cada semana sube el tiempo de trabajo, baja el descanso y aparecen variantes más exigentes. Toca un día para verlo o recuperarlo.</p>
+    <div class="legend"><span><i style="background:var(--lil)"></i>Hecho</span><span><i style="box-shadow:inset 0 0 0 3px var(--pink)"></i>Hoy</span><span><i style="background:#ffe3ee"></i>Pendiente</span><span><i style="border:1.5px dashed var(--mut)"></i>Descanso</span><span><svg width="14" height="14" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:6px"><rect x="1" y="3" width="14" height="11" rx="4" fill="var(--butter)"/><path d="M5 7a3 3 0 0 1 6 0" stroke="#3d2443" stroke-width="1.6" fill="none"/></svg>Control de peso y fotos</span></div>
+    <div class="plan" id="planGrid"></div>
+  </section>
+  <section class="v" id="v-progreso"></section>
+  <section class="v" id="v-ejercicios">
+    <h2>Biblioteca de ejercicios</h2>
+    <p class="sub">La figura hace el movimiento sobre el tapete. Lo que brilla en amarillo es el músculo que trabaja. Toca una tarjeta para ver la técnica completa.</p>
+    <div class="filters" id="filters"></div>
+    <div class="cards" id="exCards"></div>
+  </section>
+  <section class="v" id="v-ciencia"></section>
+  <section class="v" id="v-ajustes"></section>
 </main>
+
+<div class="modal" id="md" role="dialog" aria-modal="true"><div class="sheet" id="mdc"></div></div>
+
+<div id="pl" role="dialog" aria-label="Entrenamiento">
+  <div class="bar"><i id="plBar"></i></div>
+  <div class="ph1"><span class="lbl" id="plLbl"></span><button class="x" id="plX" aria-label="Salir del entrenamiento">×</button></div>
+  <div class="body">
+    <div class="fbx" id="plFig"></div>
+    <div class="side">
+      <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--line)" stroke-width="9"/><circle id="plArc" cx="50" cy="50" r="44" fill="none" stroke="var(--pink)" stroke-width="9" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><b id="plT">0</b></div>
+      <h2 id="plName"></h2>
+      <div class="cue" id="plCue"></div>
+      <div class="nx" id="plNext"></div>
+    </div>
+  </div>
+  <div class="ctl">
+    <button id="plPrev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+    <button id="plPlay" class="main" aria-label="Pausar"><svg viewBox="0 0 24 24" fill="currentColor" id="plIco"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+    <button id="plNx" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+  </div>
+</div>
+<div class="cel" id="cel" role="dialog" aria-modal="true" aria-live="polite"><div class="celbox" id="celbox"></div></div>
+<canvas id="cf"></canvas>
+<div class="toast" id="toast" role="status"></div>
+
 <script>
 {
-  const APP='https://claude.ai/artifact/Hxso5adXkp6sNoo6eLuehw';
-  const q=new URLSearchParams(location.search);
-  const ua=navigator.userAgent;
-  const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-  if(q.get('go')==='1'||standalone){
-    document.getElementById('setup').style.display='none';
-    document.getElementById('go').style.display='block';
-    setTimeout(()=>location.replace(APP),350);
-  }else{
-    try{history.replaceState(null,'','?go=1')}catch(e){}
-    const id=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document)?'ios':/Android/.test(ua)?'and':'pc';
-    document.getElementById(id).classList.add('on');
-  }
+/* ---------- utilidades ---------- */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const DAY=864e5;
+const CHECK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const SCALE_SVG='<svg class="sc" viewBox="0 0 16 16"><rect x="1" y="3" width="14" height="11" rx="4" fill="var(--butter)"/><path d="M5 7a3 3 0 0 1 6 0" stroke="#3d2443" stroke-width="1.6" fill="none"/></svg>';
+let toastT;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3400)};
+
+/* ---------- poses (vista lateral mirando a la derecha; tapete en y=111) ---------- */
+const mg=(a,b)=>Object.assign({},a,b);
+const sh=(a,dx,dy)=>{const o={};for(const k in a)o[k]=Array.isArray(a[k])?[a[k][0]+dx,a[k][1]+dy]:a[k];return o};
+const mir=a=>{const o={};for(const k in a)o[k]=Array.isArray(a[k])?[200-a[k][0],a[k][1]]:a[k];return o};
+const S0={h:[102,14],s:[100,28],e:[101,45],w:[103,61],e2:[99,45],w2:[100,61],p:[100,62],k:[101,85],f:[99,107],k2:[99,85],f2:[103,107]};
+const S1=mg(S0,{e:[104,44],w:[112,56],e2:[102,44],w2:[110,56]});
+const F0={h:[100,14],s:[100,28],e:[93,45],w:[91,61],e2:[107,45],w2:[109,61],p:[100,62],k:[96,85],f:[95,107],k2:[104,85],f2:[105,107]};
+const QUAD={h:[154,69],s:[140,76],e:[140,92],w:[141,107],e2:[138,92],w2:[138,107],p:[92,76],k:[92,107],f:[64,107],k2:[90,107],f2:[62,107]};
+const HP={h:[154,66],s:[140,72],e:[140,90],w:[141,107],e2:[138,90],w2:[138,107],p:[93,81],k:[67,95],f:[40,107],k2:[66,96],f2:[40,107]};
+const FP={h:[152,73],s:[138,82],e:[138,107],w:[158,107],e2:[136,107],w2:[156,107],p:[90,91],k:[64,100],f:[38,107],k2:[63,100],f2:[38,107]};
+const SQ={h:[114,34],s:[106,46],e:[122,50],w:[140,49],e2:[120,52],w2:[138,52],p:[82,79],k:[108,81],f:[101,107],k2:[106,83],f2:[105,107]};
+const SQH={h:[128,58],s:[116,62],e:[122,84],w:[125,106],e2:[120,85],w2:[122,106],p:[88,84],k:[110,84],f:[102,107],k2:[108,86],f2:[105,107]};
+const LIE={h:[151,98],s:[136,104],e:[118,106],w:[101,107],e2:[117,106],w2:[100,107]};
+const DB0={h:[146,95],s:[132,101],p:[90,102],e:[133,83],w:[134,65],e2:[131,83],w2:[131,65],k:[89,79],f:[110,78],k2:[87,79],f2:[108,78]};
+const BI={h:[134,85],s:[122,95],p:[90,104]};
+const RU={h:[117,60],s:[110,74],p:[90,104],k:[114,86],f:[137,93],k2:[113,88],f2:[136,95]};
+const TA={h:[138,89],s:[126,97],p:[95,104],k:[79,82],f:[70,107],k2:[77,82],f2:[67,107]};
+const PL={h:[151,82],s:[138,90],e:[138,107],w:[158,107],e2:[138,72],w2:[139,55],p:[90,103],k:[64,106],f:[38,107],k2:[64,104],f2:[38,105]};
+const CO={h:[148,100],s:[134,104],e:[122,97],w:[134,107],e2:[120,97],w2:[132,107],p:[90,106],k:[64,107],f:[38,107],k2:[64,107],f2:[38,107]};
+const NI={h:[120,100],s:[107,99],e:[128,104],w:[150,106],e2:[127,106],w2:[149,107],p:[68,94],k:[96,107],f:[62,107],k2:[95,107],f2:[60,107]};
+const AB={h:[156,95],s:[140,101],e:[150,107],w:[160,93],e2:[126,97],w2:[120,106],p:[96,102],k:[70,104],f:[44,106],k2:[70,101],f2:[44,103]};
+const WS={h:[68,32],s:[66,46],e:[78,60],w:[94,74],e2:[78,62],w2:[93,76],p:[66,80],k:[96,80],f:[97,107],k2:[94,81],f2:[100,107]};
+const KP={h:[152,76],s:[138,82],e:[138,95],w:[139,107],e2:[136,95],w2:[137,107],p:[96,96],k:[66,107],f:[44,95],k2:[66,107],f2:[44,97]};
+const FL={h:[100,34],s:[98,48],e:[91,65],w:[98,76],e2:[93,64],w2:[100,76],p:[96,82],k:[118,84],f:[120,107],k2:[80,107],f2:[54,106]};
+const SK={h:[88,20],s:[90,34],e:[100,48],w:[110,56],e2:[80,44],w2:[70,50],p:[86,66],k:[82,88],f:[80,107],k2:[94,88],f2:[106,103]};
+const JMP=mg(sh(S0,0,-12),{e:[108,8],w:[116,2],e2:[106,8],w2:[113,2]});
+const run=hi=>[mg(S0,{e:[92,41],w:[97,55],e2:[110,40],w2:[117,29],k:hi?[122,64]:[112,75],f:hi?[120,87]:[104,95],k2:[99,85],f2:[97,107]}),mg(S0,{e2:[92,41],w2:[97,55],e:[110,40],w:[117,29],k2:hi?[122,64]:[112,75],f2:hi?[120,87]:[104,95],k:[99,85],f:[97,107]})];
+
+/* z: zona · m: músculos que brillan · u: cambia de lado · hold: isométrico · sci: por qué está en el plan */
+const EX={
+trote:{n:'Trote en el sitio',z:'cardio',m:['leg'],kf:run(0),d:380,hd:0,s:['Corre sin desplazarte, apoyando la punta del pie.','Brazos a 90° acompañando el movimiento.','Abdomen firme y espalda recta.'],x:'Caer con el talón y golpear fuerte el piso.',f:'Marcha rápida en el sitio.',sci:'Sube el pulso y la temperatura del músculo de forma gradual antes del trabajo fuerte.',yt:'trote en el sitio ejercicio en casa'},
+rodillas:{n:'Rodillas altas',z:'cardio',m:['abs','leg'],kf:run(1),d:300,hd:0,s:['Sube cada rodilla a la altura de la cadera.','Pecho alto y abdomen apretado.','Ritmo rápido, aterriza suave en la punta del pie.'],x:'Echar el tronco hacia atrás.',f:'Rodillas altas caminando, sin saltar.',sci:'Intervalo de alta intensidad: lleva el pulso arriba en segundos. Es la base del HIIT del plan.',yt:'rodillas altas ejercicio técnica'},
+jacks:{n:'Saltos de tijera',z:'cardio',front:1,m:['leg'],kf:[F0,mg(sh(F0,0,-4),{e:[86,14],w:[80,4],e2:[114,14],w2:[120,4],k:[90,80],f:[83,105],k2:[110,80],f2:[117,105]})],d:340,hd:40,s:['Salta abriendo las piernas y subiendo los brazos.','Vuelve a juntar todo al mismo tiempo.','Aterriza con las rodillas suaves.'],x:'Bloquear las rodillas al caer.',f:'Sin salto: abre una pierna a la vez.',sci:'Cardio de cuerpo completo que sube la frecuencia cardiaca sin equipo.',yt:'jumping jacks técnica correcta'},
+gatocamello:{n:'Gato-camello',z:'movilidad',m:['back'],kf:[mg(QUAD,{c:[116,58],h:[152,84]}),mg(QUAD,{c:[116,86],h:[157,62]})],d:1400,hd:500,s:['En cuatro apoyos: manos bajo hombros, rodillas bajo cadera.','Exhala y redondea la espalda mirando al ombligo.','Inhala y arquea suave mirando al frente.'],x:'Hacerlo rápido; va lento y al ritmo de la respiración.',f:'Reduce el rango.',sci:'Moviliza toda la columna sin cargarla y prepara el core para el trabajo.',yt:'gato camello ejercicio movilidad'},
+sentadilla:{ar:'p',n:'Sentadilla',z:'gluteos',m:['glu','leg'],kf:[S1,SQ],d:900,hd:200,s:['Pies al ancho de hombros, puntas un poco hacia afuera.','Baja la cadera hacia atrás como si te sentaras.','Empuja el piso con todo el pie y aprieta glúteos al subir.'],x:'Rodillas hacia adentro o talones que se despegan.',f:'Baja hasta tocar una silla y levántate.',sci:'Ejercicio compuesto: mueve mucha masa muscular a la vez y gasta más energía que uno aislado.',yt:'sentadilla técnica correcta peso corporal'},
+sentSalto:{ar:'p',n:'Sentadilla con salto',z:'gluteos',m:['glu','leg'],kf:[SQ,mg(sh(S0,0,-12),{e:[90,26],w:[84,40],e2:[92,26],w2:[86,40]})],d:430,hd:120,s:['Baja a sentadilla.','Explota hacia arriba y salta.','Aterriza suave y baja directo a la siguiente.'],x:'Caer con las piernas rígidas.',f:'Sentadilla rápida subiendo a puntas de pie, sin salto.',sci:'Versión con salto: suma potencia y pulsaciones para las semanas de intensidad.',yt:'sentadilla con salto técnica'},
+zancada:{ar:'k2',n:'Zancada hacia atrás',z:'gluteos',m:['glu','leg'],kf:[S1,{h:[98,32],s:[96,46],e:[92,62],w:[97,74],e2:[94,62],w2:[99,74],p:[94,80],k:[116,84],f:[115,107],k2:[76,104],f2:[52,105]}],d:1000,hd:250,s:['Da un paso largo hacia atrás.','Baja hasta que ambas rodillas formen 90°.','Empuja con el talón de adelante para volver. Alterna piernas.'],x:'Que la rodilla de adelante se vaya hacia adentro.',f:'Paso más corto, con una mano en la pared.',sci:'Trabaja cada pierna por separado: glúteo, cuádriceps y equilibrio.',yt:'zancada hacia atrás técnica'},
+puente:{ar:'p',n:'Puente de glúteos',z:'gluteos',m:['glu'],kf:[mg(LIE,{p:[98,104],k:[80,82],f:[70,107],k2:[78,83],f2:[67,107]}),mg(LIE,{p:[100,84],k:[76,78],f:[70,107],k2:[74,79],f2:[67,107]})],d:900,hd:500,s:['Boca arriba, rodillas dobladas, pies cerca de la cadera.','Aprieta glúteos y sube la cadera hasta alinear rodillas, cadera y hombros.','Sostén 1 segundo arriba y baja lento.'],x:'Arquear la espalda baja en vez de usar el glúteo.',f:'Menos altura, más pausa arriba.',sci:'Activa el glúteo mayor y ayuda a colocar la pelvis en neutro después de muchas horas sentado.',yt:'puente de glúteos técnica'},
+puenteUna:{ar:'p',n:'Puente a una pierna',z:'gluteos',u:1,m:['glu'],kf:[mg(LIE,{p:[98,104],k:[80,82],f:[70,107],k2:[76,98],f2:[54,92]}),mg(LIE,{p:[100,84],k:[76,78],f:[70,107],k2:[78,72],f2:[56,60]})],d:900,hd:400,s:['Igual que el puente, con una pierna estirada.','Sube empujando con el talón que apoya.','Cambia de pierna a la mitad del tiempo.'],x:'Que la cadera se incline hacia un lado.',f:'Puente normal con pausa de 3 s arriba.',sci:'Duplica la carga sobre cada glúteo sin necesidad de pesas.',yt:'puente de glúteos a una pierna'},
+deadbug:{n:'Bicho muerto (dead bug)',z:'abs',m:['abs'],kf:[DB0,mg(DB0,{e:[150,95],w:[168,98],k2:[66,97],f2:[42,99]})],d:1100,hd:300,s:['Boca arriba, brazos al techo y piernas en mesa (90°).','Pega la espalda baja al piso.','Estira brazo y pierna contrarios sin despegar la espalda; alterna.'],x:'Que la espalda baja se despegue del piso.',f:'Mueve solo las piernas.',sci:'Enseña al abdomen a mantener la zona lumbar quieta mientras brazos y piernas se mueven.',yt:'dead bug ejercicio técnica'},
+plancha:{n:'Plancha',z:'abs',hold:1,m:['abs'],kf:[FP,mg(FP,{p:[90,89]})],d:1600,hd:0,s:['Antebrazos bajo los hombros.','Cuerpo en línea recta de cabeza a talones.','Aprieta glúteos y lleva el ombligo hacia la columna.'],x:'Cadera muy alta o hundida.',f:'Plancha con rodillas apoyadas.',sci:'Isométrico clásico: resistencia del abdomen sin doblar la columna.',yt:'plancha abdominal técnica correcta'},
+toqueHombro:{n:'Plancha con toque de hombro',z:'abs',m:['abs','arm'],kf:[HP,mg(HP,{e:[150,84],w:[139,74]})],d:600,hd:200,s:['Plancha alta, pies algo separados.','Toca el hombro contrario con una mano.','Alterna sin que la cadera se balancee.'],x:'Mover la cadera de lado a lado.',f:'Con rodillas apoyadas.',sci:'Suma antirrotación: el abdomen trabaja para que la cadera no gire.',yt:'plancha toque de hombro técnica'},
+mountain:{n:'Escaladores',z:'cardio',m:['abs','leg'],kf:[mg(HP,{k:[118,93],f:[99,105]}),mg(HP,{k2:[118,93],f2:[99,105]})],d:320,hd:0,s:['Plancha alta, manos bajo los hombros.','Lleva una rodilla al pecho y cambia rápido.','Cadera baja y abdomen firme.'],x:'Subir la cadera hacia el techo.',f:'Despacio, un pie a la vez.',sci:'Cardio y abdomen en un solo movimiento.',yt:'escaladores mountain climbers técnica'},
+hollow:{n:'Hollow hold (banana)',z:'abs',hold:1,m:['abs'],kf:[{h:[140,86],s:[127,93],e:[146,86],w:[166,80],e2:[145,88],w2:[165,82],p:[95,101],k:[70,96],f:[45,90],k2:[70,97],f2:[45,92]},{h:[140,83],s:[127,91],e:[146,84],w:[166,78],e2:[145,86],w2:[165,80],p:[95,101],k:[70,95],f:[45,87],k2:[70,96],f2:[45,89]}],d:1400,hd:0,s:['Boca arriba, despega hombros y piernas del piso.','Brazos estirados detrás de la cabeza.','Espalda baja pegada al piso todo el tiempo.'],x:'Dejar que la espalda baja se arquee.',f:'Rodillas dobladas y brazos al lado del cuerpo.',sci:'Posición base de la gimnasia: tensión total del abdomen.',yt:'hollow body hold técnica'},
+elevPiernas:{ar:'f',n:'Elevación de piernas',z:'abs',m:['abs'],kf:[mg(LIE,{p:[96,104],k:[94,80],f:[92,56],k2:[96,80],f2:[95,56]}),mg(LIE,{p:[96,104],k:[72,101],f:[48,98],k2:[72,102],f2:[48,100]})],d:1300,hd:250,s:['Boca arriba, manos bajo los glúteos.','Sube las piernas rectas hasta 90°.','Baja lento sin tocar el piso.'],x:'Arquear la espalda al bajar.',f:'Con las rodillas dobladas.',sci:'Enfoca la parte baja del abdomen y el control de la pelvis.',yt:'elevación de piernas abdomen bajo técnica'},
+reverso:{ar:'k',n:'Crunch inverso',z:'abs',m:['abs'],kf:[mg(LIE,{p:[96,104],k:[86,80],f:[108,79],k2:[84,80],f2:[106,79]}),mg(LIE,{p:[101,95],k:[104,70],f:[126,66],k2:[102,70],f2:[124,66]})],d:900,hd:250,s:['Boca arriba, piernas en mesa.','Usa el abdomen bajo para llevar las rodillas al pecho y despegar la cadera.','Baja lento controlando.'],x:'Impulsarse con las piernas.',f:'Rango corto: solo despega un poco la cadera.',sci:'Trabaja el abdomen bajo enrollando la pelvis, sin tirar del cuello.',yt:'crunch inverso técnica'},
+bicicleta:{n:'Bicicleta',z:'cintura',m:['abs'],kf:[mg(BI,{e:[126,77],w:[136,80],e2:[118,80],w2:[134,82],k:[104,82],f:[124,88],k2:[67,99],f2:[43,97]}),mg(BI,{e:[118,80],w:[134,82],e2:[126,77],w2:[136,80],k:[67,99],f:[43,97],k2:[104,82],f2:[124,88]})],d:600,hd:100,s:['Manos detrás de la cabeza, hombros despegados.','Lleva el codo hacia la rodilla contraria girando el tronco.','Estira la otra pierna y alterna.'],x:'Jalar el cuello con las manos.',f:'Más lento, con los pies más altos.',sci:'Combina flexión y rotación: recto abdominal y oblicuos juntos.',yt:'abdominales bicicleta técnica'},
+rusos:{n:'Giros rusos',z:'cintura',m:['abs'],kf:[mg(RU,{e:[124,84],w:[133,79],e2:[122,86],w2:[131,81]}),mg(RU,{e:[104,90],w:[100,102],e2:[106,90],w2:[102,102]})],d:700,hd:100,s:['Sentado, inclínate hacia atrás con la espalda recta.','Pies apoyados o elevados.','Gira el tronco a cada lado, no solo los brazos.'],x:'Encorvar la espalda.',f:'Pies apoyados en el piso.',sci:'Rotación del tronco: oblicuos, los músculos de la cintura.',yt:'giros rusos russian twist técnica'},
+talones:{n:'Toque de talones',z:'cintura',m:['abs'],kf:[mg(TA,{e:[112,103],w:[94,105],e2:[118,94],w2:[110,90]}),mg(TA,{e:[118,94],w:[110,90],e2:[112,103],w2:[94,105]})],d:500,hd:100,s:['Boca arriba, rodillas dobladas, hombros despegados.','Inclínate de lado y toca el talón.','Alterna lado a lado sin bajar los hombros.'],x:'Apoyar la cabeza entre repeticiones.',f:'Menos rango.',sci:'Flexión lateral: oblicuos con poca carga para el cuello.',yt:'toque de talones abdominales oblicuos'},
+planchaLat:{n:'Plancha lateral',z:'cintura',u:1,m:['abs'],kf:[PL,mg(PL,{p:[90,92],k:[64,100]})],d:1200,hd:500,s:['Antebrazo bajo el hombro, cuerpo de lado.','Sube la cadera y forma una línea recta.','Cambia de lado a la mitad del tiempo.'],x:'Dejar caer la cadera.',f:'Con la rodilla de abajo apoyada.',sci:'Parte del "Big 3" del Dr. Stuart McGill para estabilidad de la columna: oblicuos y cintura.',yt:'plancha lateral técnica'},
+birddog:{ar:'w',n:'Bird dog',z:'abs',m:['back','glu'],kf:[QUAD,mg(QUAD,{e:[158,72],w:[177,68],k2:[68,77],f2:[42,75]})],d:1200,hd:500,s:['En cuatro apoyos, espalda neutra.','Estira brazo y pierna contrarios.','Sostén 2 segundos y alterna.'],x:'Girar la cadera al levantar la pierna.',f:'Solo piernas o solo brazos.',sci:'Otro del "Big 3" de McGill: estabiliza la columna mientras brazo y pierna se mueven.',yt:'bird dog ejercicio técnica'},
+flexor:{ar:'p',n:'Estiramiento flexor de cadera',z:'movilidad',u:1,m:['hip'],kf:[FL,{h:[107,36],s:[104,50],e:[113,38],w:[118,21],e2:[111,38],w2:[116,21],p:[102,86],k:[120,85],f:[121,107],k2:[80,107],f2:[54,106]}],d:1500,hd:600,s:['Rodilla de atrás en el piso, pie adelante.','Aprieta el glúteo de atrás y lleva la cadera hacia adelante.','Sube los brazos y siente el estiramiento al frente de la cadera.'],x:'Arquear la espalda baja.',f:'Pon una toalla bajo la rodilla.',sci:'Muchas horas sentado acortan estos músculos; eso puede inclinar la pelvis y sacar el abdomen hacia adelante.',yt:'estiramiento flexor de cadera'},
+cobra:{ar:'s',n:'Cobra',z:'movilidad',m:['abs'],kf:[CO,mg(CO,{h:[134,66],s:[124,79],e:[126,94],w:[128,107],e2:[124,94],w2:[126,107]})],d:1500,hd:600,s:['Boca abajo, manos bajo los hombros.','Empuja y sube el pecho suave, cadera en el piso.','Respira profundo.'],x:'Subir los hombros hacia las orejas.',f:'Apoyado en antebrazos (esfinge).',sci:'Estira el abdomen y extiende la columna después de tanto trabajo de flexión.',yt:'estiramiento cobra abdomen'},
+nino:{n:'Postura del niño',z:'movilidad',hold:1,m:['back'],kf:[NI,mg(NI,{s:[107,96],h:[120,97]})],d:1800,hd:300,s:['De rodillas, siéntate sobre los talones.','Estira los brazos al frente y baja el pecho.','Respira lento hacia la espalda.'],x:'Contener la respiración.',f:'Rodillas separadas.',sci:'Relaja la espalda baja y ayuda a bajar las pulsaciones al final.',yt:'postura del niño estiramiento'},
+patadaBurro:{ar:'f2',n:'Patada de burro',z:'gluteos',u:1,m:['glu'],kf:[QUAD,mg(QUAD,{k2:[67,70],f2:[65,45]})],d:800,hd:250,s:['En cuatro apoyos, rodilla doblada a 90°.','Empuja la planta del pie hacia el techo con el glúteo.','Cambia de pierna a la mitad.'],x:'Arquear la espalda baja.',f:'Rango más corto.',sci:'Aísla el glúteo mayor con la columna apoyada y segura.',yt:'patada de burro glúteos técnica'},
+abduccion:{ar:'f2',n:'Abducción lateral',z:'gluteos',u:1,m:['glu'],kf:[AB,mg(AB,{k2:[72,90],f2:[48,77]})],d:900,hd:250,s:['Acostado de lado, piernas estiradas.','Sube la pierna de arriba con la punta del pie mirando al frente.','Baja lento. Cambia de lado a la mitad.'],x:'Rotar la pierna hacia el techo.',f:'Rodilla de abajo doblada.',sci:'Trabaja el glúteo medio, que estabiliza la cadera y da forma lateral.',yt:'abducción de cadera acostado de lado'},
+wallsit:{n:'Sentadilla en pared',z:'gluteos',wall:1,hold:1,m:['leg'],kf:[WS,mg(WS,{h:[68,31],s:[66,45]})],d:1800,hd:0,s:['Espalda apoyada en la pared.','Baja hasta que las rodillas estén a 90°.','Sostén con el peso en los talones.'],x:'Rodillas más adelante que los pies.',f:'Baja solo hasta la mitad.',sci:'Isométrico de piernas: resistencia de cuádriceps y glúteo.',yt:'sentadilla isométrica en pared'},
+flexRod:{ar:'s',n:'Flexiones de rodillas',z:'sup',m:['arm'],kf:[KP,{h:[150,94],s:[136,99],e:[123,99],w:[137,107],e2:[121,100],w2:[135,107],p:[96,103],k:[66,107],f:[44,95],k2:[66,107],f2:[44,97]}],d:900,hd:200,s:['Rodillas en el piso, manos un poco más anchas que los hombros.','Baja el pecho con los codos a 45°.','Empuja y sube con el abdomen firme.'],x:'Hundir la cadera.',f:'Flexiones contra la pared.',sci:'Equilibra el tren superior y suma trabajo de abdomen.',yt:'flexiones de rodillas técnica'},
+burpee:{n:'Burpee',z:'cardio',m:['leg','abs'],kf:[S1,SQH,HP,SQH,JMP],d:480,hd:100,s:['Baja, apoya las manos y lleva los pies atrás a plancha.','Vuelve los pies a las manos.','Sube con un salto.'],x:'Caer con la espalda arqueada en la plancha.',f:'Sin salto, caminando los pies hacia atrás.',sci:'Cuerpo completo y muy intenso: ideal para intervalos cortos.',yt:'burpee técnica correcta principiante'},
+patinador:{n:'Patinador',z:'cardio',front:1,m:['glu'],kf:[SK,mir(SK)],d:520,hd:120,s:['Salta de lado a lado sobre una pierna.','La otra pierna cruza por detrás.','Los brazos acompañan el balanceo.'],x:'Caer con la rodilla rígida.',f:'Paso lateral sin salto.',sci:'Cardio lateral que además trabaja el glúteo medio.',yt:'skater jumps patinador ejercicio'},
+vacio:{n:'Vacío abdominal',z:'abs',belly:1,m:['abs'],kf:[mg(S0,{e:[90,45],w:[99,60],e2:[92,45],w2:[100,60],b:8}),mg(S0,{e:[90,45],w:[99,60],e2:[92,45],w2:[100,60],b:-3})],d:1600,hd:1200,s:['De pie, bota todo el aire.','Mete el ombligo hacia la columna lo más que puedas, como si hundieras el abdomen.','Sostén respirando corto por el pecho. Suelta y repite.'],x:'Hacerlo justo después de comer.',f:'Hazlo en cuatro apoyos.',sci:'Activa primero y de forma aislada el transverso abdominal, el "cinturón" interno. Con práctica ese músculo se engrosa.',yt:'vacío abdominal técnica stomach vacuum'}
+};
+const ZN={abs:'Abdomen',cintura:'Cintura',gluteos:'Glúteos y piernas',cardio:'Cardio',movilidad:'Movilidad y postura',sup:'Tren superior'};
+const MZ={abs:'abdomen',back:'espalda y core',glu:'glúteos',leg:'piernas',arm:'brazos y pecho',hip:'flexores de cadera'};
+
+/* ---------- figura SVG y animador ---------- */
+const KEYS=['h','s','e','w','e2','w2','p','k','f','k2','f2'];
+const ease=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2;
+const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+const R1=v=>v.toFixed(1);
+const L=(...p)=>'M'+p.map(q=>R1(q[0])+' '+R1(q[1])).join('L');
+function toe(k,f,ex,side){const vx=f[0]-k[0],vy=f[1]-k[1],l=Math.hypot(vx,vy)||1;let nx=-vy/l,ny=vx/l;if(ex.front){const out=side?1:-1;if(nx*out<0){nx=-nx;ny=-ny}}else if(nx<-0.05||(Math.abs(nx)<=0.05&&ny<0)){nx=-nx;ny=-ny}return [f[0]+nx*7,f[1]+ny*7]}
+function figSVG(id,big){const e=EX[id];let g='';
+ if(big){const A=e.kf[0],B=e.kf[1];if(e.kf.length===2){g+=`<g fill="none" stroke="var(--fig2)" stroke-width="2.2" stroke-dasharray="3 4" stroke-linecap="round" opacity=".9"><path d="${L(B.p,B.k,B.f)}"/><path d="${L(B.s,B.e,B.w)}"/><path d="${L(B.s,B.p)}"/><path d="${L(B.p,B.k2,B.f2)}"/><path d="${L(B.s,B.e2,B.w2)}"/><circle cx="${B.h[0]}" cy="${B.h[1]}" r="8.5"/></g>`}
+  const ar=arrow(e);if(ar)g+=ar}
+ return `<svg viewBox="20 -2 172 118" data-fx="${id}" class="fg" role="img" aria-label="${esc(e.n)}"><rect x="26" y="108.5" width="160" height="6" rx="3" fill="var(--mat)"/>${e.wall?'<rect x="50" y="2" width="7" height="107" rx="3" fill="var(--mat)"/>':''}<ellipse data-p="sd" cx="100" cy="111.5" rx="28" ry="2.6" fill="var(--fig)" opacity=".1"/>${g}<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path data-p="l2" stroke="var(--fig2)" stroke-width="7"/><path data-p="a2" stroke="var(--fig2)" stroke-width="6"/><path data-p="nk" stroke="var(--fig)" stroke-width="6"/><path data-p="tr" stroke="var(--fig)" stroke-width="12"/><path data-p="bl" stroke="var(--pink)" stroke-width="3"/><path data-p="l1" stroke="var(--pinkd)" stroke-width="7"/><path data-p="a1" stroke="var(--pinkd)" stroke-width="6"/></g><g data-p="hz" fill="var(--butter)"></g><circle data-p="hn2" r="3.4" fill="var(--fig2)"/><circle data-p="hn1" r="3.6" fill="var(--pinkd)"/><circle data-p="hd" r="8.8" fill="var(--fig)"/><circle data-p="ck" r="2.2" fill="var(--pink)"/></svg>`}
+function arrow(e){if(e.kf.length!==2||e.hold)return'';const A=e.kf[0],B=e.kf[1];let best=null,bd=0;for(const j of (e.ar?[e.ar]:['w','w2','f','f2','k','k2','p','h','s'])){const d=Math.hypot(B[j][0]-A[j][0],B[j][1]-A[j][1]);if(d>bd+2){bd=d;best=j}}if(bd<(e.ar?4:10))return'';const a=A[best],b=B[best],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);let nx=-dy/l,ny=dx/l;const cx0=(A.s[0]+A.p[0])/2,cy0=(A.s[1]+A.p[1])/2;if((mx+nx-cx0)**2+(my+ny-cy0)**2<(mx-nx-cx0)**2+(my-ny-cy0)**2){nx=-nx;ny=-ny}const o=Math.min(18,l*.35)+6;const sx=a[0]+nx*7,sy=a[1]+ny*7,ex=b[0]+nx*7,ey=b[1]+ny*7,qx=mx+nx*o,qy=my+ny*o;const head=(px,py,fx,fy)=>{const ux=px-fx,uy=py-fy,ul=Math.hypot(ux,uy)||1,u=[ux/ul,uy/ul];return `M${R1(px-u[0]*7-u[1]*4.5)} ${R1(py-u[1]*7+u[0]*4.5)}L${R1(px)} ${R1(py)}L${R1(px-u[0]*7+u[1]*4.5)} ${R1(py-u[1]*7-u[0]*4.5)}`};
+ return `<g fill="none" stroke="var(--lild)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M${R1(sx)} ${R1(sy)}Q${R1(qx)} ${R1(qy)} ${R1(ex)} ${R1(ey)}" stroke-dasharray="1 6"/><path d="${head(ex,ey,qx,qy)}"/><path d="${head(sx,sy,qx,qy)}"/></g>`}
+function poseAt(ex,ms){const kf=ex.kf,n=kf.length,seg=ex.d+ex.hd,cyc=n===2?2:n,tot=seg*cyc;let m=ms%tot,i=Math.floor(m/seg),r=m-i*seg;let a,b;if(n===2){a=kf[i%2];b=kf[(i+1)%2]}else{a=kf[i];b=kf[(i+1)%n]}const t=r<ex.hd?0:ease((r-ex.hd)/ex.d);const o={};for(const k of KEYS)o[k]=lerp(a[k],b[k],t);const ca=a.c||lerp(a.s,a.p,.5),cb=b.c||lerp(b.s,b.p,.5);o.c=lerp(ca,cb,t);o.b=(a.b||0)+((b.b||0)-(a.b||0))*t;return o}
+function zone(P,z){const ang=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;const len=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
+ if(z==='abs'||z==='back'){const c=lerp(lerp(P.s,P.c,.5),lerp(P.c,P.p,.5),z==='abs'?.7:.4);return [c,len(P.s,P.p)*.26,7.5,ang(P.s,P.p)]}
+ if(z==='glu')return [P.p,9,9,0];
+ if(z==='hip'){const c=lerp(P.p,P.k2,.28);return [c,7,6,ang(P.p,P.k2)]}
+ if(z==='leg'){const c=lerp(P.p,P.k,.5);return [c,len(P.p,P.k)*.34,6.5,ang(P.p,P.k)]}
+ if(z==='arm'){const c=lerp(P.s,P.e,.55);return [c,len(P.s,P.e)*.4,5.5,ang(P.s,P.e)]}
+ return null}
+function drawPose(svg,ex,P,ms){let r=svg._r;if(!r){r=svg._r={};svg.querySelectorAll('[data-p]').forEach(el=>r[el.dataset.p]=el);r.hz.innerHTML=(ex.m||[]).map(()=>'<ellipse/>').join('');r.hzs=[...r.hz.children]}
+ r.l2.setAttribute('d',L(P.p,P.k2,P.f2,toe(P.k2,P.f2,ex,1)));r.a2.setAttribute('d',L(P.s,P.e2,P.w2));r.l1.setAttribute('d',L(P.p,P.k,P.f,toe(P.k,P.f,ex,0)));r.a1.setAttribute('d',L(P.s,P.e,P.w));
+ const nx=P.h[0]-P.s[0],ny=P.h[1]-P.s[1],nl=Math.hypot(nx,ny)||1;r.nk.setAttribute('d',L(P.s,[P.s[0]+nx/nl*(nl-6),P.s[1]+ny/nl*(nl-6)]));
+ r.tr.setAttribute('d',`M${R1(P.s[0])} ${R1(P.s[1])}Q${R1(P.c[0])} ${R1(P.c[1])} ${R1(P.p[0])} ${R1(P.p[1])}`);
+ r.hd.setAttribute('cx',R1(P.h[0]));r.hd.setAttribute('cy',R1(P.h[1]));
+ r.ck.setAttribute('cx',R1(ex.front?P.h[0]+3:P.h[0]+3.5));r.ck.setAttribute('cy',R1(P.h[1]+2.5));
+ r.hn1.setAttribute('cx',R1(P.w[0]));r.hn1.setAttribute('cy',R1(P.w[1]));r.hn2.setAttribute('cx',R1(P.w2[0]));r.hn2.setAttribute('cy',R1(P.w2[1]));
+ r.sd.setAttribute('cx',R1(P.p[0]+8));
+ const pulse=.85+.15*Math.sin(ms/260);(ex.m||[]).forEach((z,j)=>{const q=zone(P,z),el=r.hzs[j];if(!q||!el)return;el.setAttribute('cx',R1(q[0][0]));el.setAttribute('cy',R1(q[0][1]));el.setAttribute('rx',R1(q[1]));el.setAttribute('ry',R1(q[2]));el.setAttribute('transform',`rotate(${R1(q[3])} ${R1(q[0][0])} ${R1(q[0][1])})`);el.setAttribute('opacity',R1(pulse))});
+ if(ex.belly){const a=lerp(P.s,P.p,.35),b=lerp(P.s,P.p,.92),m=lerp(P.s,P.p,.62);const dx=P.p[0]-P.s[0],dy=P.p[1]-P.s[1],l=Math.hypot(dx,dy)||1;const ux=dy/l,uy=-dx/l;const bb=P.b+5;r.bl.setAttribute('d',`M${R1(a[0]+ux*5)} ${R1(a[1])}Q${R1(m[0]+ux*bb*2)} ${R1(m[1]+uy*bb*2)} ${R1(b[0]+ux*5)} ${R1(b[1])}`)}else r.bl.setAttribute('d','')}
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vis=new Set();
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting)vis.add(e.target);else vis.delete(e.target)}});
+const seen=new WeakSet();
+function scanFigs(){document.querySelectorAll('svg.fg').forEach(s=>{if(!seen.has(s)){seen.add(s);io.observe(s);const ex=EX[s.dataset.fx];drawPose(s,ex,poseAt(ex,RM?ex.hd+ex.d:0),0)}})}
+let lastF=0;
+function loop(t){requestAnimationFrame(loop);if(RM||t-lastF<33)return;lastF=t;for(const s of vis){if(!s.isConnected){vis.delete(s);continue}const ex=EX[s.dataset.fx];if(ex)drawPose(s,ex,poseAt(ex,t),t)}}
+requestAnimationFrame(loop);
+const capHTML=id=>{const e=EX[id];return `<div class="cap"><span><i style="background:var(--butter)"></i>Trabaja: ${(e.m||[]).map(z=>MZ[z]).join(' y ')}</span>${e.hold?'<span><i style="background:var(--lil)"></i>Isométrico: mantén la posición</span>':e.kf.length===2?'<span><i style="background:var(--lild)"></i>Flecha: dirección del movimiento · punteado: posición final</span>':''}</div>`};
+
+/* ---------- el plan ---------- */
+const PH=[{n:'Base',w:30,r:30,R:2},{n:'Base',w:35,r:25,R:2},{n:'Construir',w:35,r:25,R:3},{n:'Construir',w:40,r:20,R:3},{n:'Intensificar',w:40,r:20,R:3},{n:'Intensificar',w:45,r:15,R:3},{n:'Brillar',w:45,r:15,R:3},{n:'Brillar',w:45,r:15,R:4}];
+const TPL=[
+ {t:'Abdomen plano',k:'train',f:'Core profundo + vacío',vac:1,b:w=>[['deadbug',w>=5?'toqueHombro':'plancha','reverso',w>=3?'hollow':'elevPiernas','mountain','birddog']]},
+ {t:'Cardio quema + piernas',k:'train',f:'Quema y tono de piernas',b:w=>[['rodillas',w>=5?'sentSalto':'sentadilla','jacks','zancada',w>=3?'burpee':'patinador',w>=5?'puenteUna':'puente']]},
+ {t:'Cintura y oblicuos',k:'train',f:'Cintura + postura',vac:1,b:w=>[['planchaLat','bicicleta','rusos','talones','birddog',w>=3?'hollow':'elevPiernas']]},
+ {t:'Movilidad activa',k:'light',f:'Postura y recuperación',vac:1,b:()=>[['gatocamello','flexor','cobra','birddog','abduccion','nino']]},
+ {t:'Glúteos y cuerpo completo',k:'train',f:'Glúteo firme y piernas',b:w=>[['sentadilla',w>=5?'puenteUna':'puente','patadaBurro','abduccion','zancada','flexRod'].concat(w>=3?['wallsit']:[])]},
+ {t:'HIIT + reto abdominal',k:'train',f:'Intervalos + finisher',b:w=>[['jacks','mountain',w>=5?'sentSalto':'sentadilla',w>=3?'burpee':'patinador','rodillas',w>=3?'patinador':'trote'],['plancha','reverso','bicicleta']]},
+ {t:'Descanso',k:'rest',f:'Estiramiento opcional',b:()=>[['gatocamello','cobra','flexor','nino']]}
+];
+const WARM=['trote','jacks','gatocamello','sentadilla'],COOL=['cobra','flexor','nino'];
+const CHECKS=[0,14,28,42,56];
+const QUOTES=['Hoy no tiene que ser perfecto, solo tiene que estar hecho.','La cintura se construye con días normales repetidos.','Son unos minutos tuyos. Nadie más los puede hacer por ti.','Tu yo de enero te va a agradecer este día.','La constancia le gana a la intensidad.','Respira, aprieta el abdomen y empieza.','Un día a la vez. Un check a la vez.','Los días sin ganas son los que más cuentan.','No negocies contigo: ponte la ropa y arranca.','Cada ronda es un voto por el cuerpo que quieres.'];
+
+let st=null;
+const defSt=()=>({v:1,start:'2026-12-01',done:{},checks:{},weights:[],settings:{nick:'',time:'18:00',voice:true,sound:true},cel:{weeks:[],badges:[],intro:[]}});
+const startD=()=>{const [y,m,d]=(st.start||'2026-12-01').split('-').map(Number);return new Date(y,m-1,d)};
+const dDate=i=>{const s=startD();return new Date(s.getFullYear(),s.getMonth(),s.getDate()+i)};
+const todayIdx=()=>{const n=new Date();return Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-startD())/DAY)};
+const fmt=(d,o={weekday:'short',day:'numeric',month:'short'})=>d.toLocaleDateString('es-CO',o);
+const mmss=s=>s>=60?Math.floor(s/60)+':'+pad(s%60):String(s);
+
+function day(i){const w=Math.min(8,Math.floor(i/7)+1),T=TPL[((i%7)+7)%7],ph=PH[w-1];const lists=T.b(w);let blocks;
+ if(T.k==='train')blocks=lists.map((l,j)=>({n:j?'Reto final':'Circuito principal',R:j?Math.max(1,ph.R-1):ph.R,w:ph.w,r:ph.r,l}));
+ else blocks=[{n:T.k==='rest'?'Estiramiento suave':'Circuito de movilidad',R:1,w:T.k==='rest'?40:(w>=5?50:45),r:10,l:lists[0]}];
+ const vac=T.vac?{sets:w>=5?4:3,secs:15+5*Math.floor((w-1)/2)}:null;
+ const d={i,w,ph,T,title:T.t,kind:T.k,focus:T.f,warm:T.k==='train'?WARM:null,blocks,vac,cool:T.k==='train'?COOL:null};
+ d.items=[];if(d.warm)d.items.push({id:'warm',n:'Calentamiento',sub:'Trote, tijeras, gato-camello, sentadilla',ex:'trote'});
+ blocks.forEach((b,bi)=>b.l.forEach(id=>{const key=bi?'f_'+id:id;d.items.push({id:key,ex:id,n:EX[id].n,sub:(b.R>1?b.R+' rondas × ':'')+b.w+' s'+(EX[id].u?' · cambia de lado a la mitad':''),bi})}));
+ if(vac)d.items.push({id:'vac',ex:'vacio',n:'Vacío abdominal',sub:vac.sets+' series × '+vac.secs+' s'});
+ if(d.cool)d.items.push({id:'cool',n:'Vuelta a la calma',sub:'Cobra, flexor de cadera, postura del niño',ex:'cobra'});
+ d.steps=buildSteps(d);d.secs=d.steps.reduce((a,s)=>a+s.t,0);d.work=d.steps.filter(s=>s.k==='work').reduce((a,s)=>a+s.t,0);d.mins=Math.round(d.secs/60);return d}
+
+function buildSteps(d){const S=[];const first=d.warm?d.warm[0]:d.blocks[0].l[0];S.push({k:'prep',t:10,ex:first,lab:'Prepárate'});
+ if(d.warm)d.warm.forEach(id=>S.push({k:'work',t:30,ex:id,lab:'Calentamiento',it:'warm',need:4}));
+ d.blocks.forEach((b,bi)=>{if(bi||d.warm)S.push({k:'rest',t:bi?30:15,ex:b.l[0],lab:bi?'Prepárate para el reto final':'Arranca el circuito'});
+  for(let r=1;r<=b.R;r++){b.l.forEach((id,j)=>{S.push({k:'work',t:b.w,ex:id,lab:b.n+(b.R>1?' · ronda '+r+' de '+b.R:''),it:bi?'f_'+id:id,need:b.R});
+   const last=j===b.l.length-1;if(!last)S.push({k:'rest',t:b.r,ex:b.l[j+1],lab:'Descanso'});else if(r<b.R)S.push({k:'rest',t:40,ex:b.l[0],lab:'Descanso entre rondas'})})}});
+ if(d.vac){S.push({k:'rest',t:15,ex:'vacio',lab:'Ponte de pie'});for(let s=1;s<=d.vac.sets;s++){S.push({k:'work',t:d.vac.secs,ex:'vacio',lab:'Vacío · serie '+s+' de '+d.vac.sets,it:'vac',need:d.vac.sets});if(s<d.vac.sets)S.push({k:'rest',t:20,ex:'vacio',lab:'Respira'})}}
+ if(d.cool)d.cool.forEach(id=>S.push({k:'work',t:30,ex:id,lab:'Vuelta a la calma',it:'cool',need:3}));
+ return S}
+
+const isDone=i=>!!st.done[i];
+const trainDays=()=>{let n=0;for(let i=0;i<56;i++)if(day(i).kind!=='rest')n++;return n};
+function streak(){const t=Math.min(todayIdx(),55);let s=0;for(let i=t;i>=0;i--){const k=day(i).kind;if(isDone(i)){if(k!=='rest')s++}else if(k==='rest'||i===t)continue;else break}return s}
+function bestStreak(){let b=0,c=0;for(let i=0;i<=Math.min(todayIdx(),55);i++){const k=day(i).kind;if(isDone(i)){if(k!=='rest'){c++;b=Math.max(b,c)}}else if(k!=='rest'&&i!==todayIdx())c=0}return b}
+const doneCount=()=>Object.keys(st.done).filter(i=>i<56&&day(+i).kind!=='rest').length;
+const minutes=()=>Object.values(st.done).reduce((a,d)=>a+(d.min||0),0);
+
+/* ---------- guardado (cuenta de Claude, sincroniza entre dispositivos) ---------- */
+const LS='retoCintura8';
+let dirty=false,syncReady=false;
+let db=null,uid=null,mainRef=null,photoCol=null,photos=[],sync='local',saveT,chain=Promise.resolve(),meName='';
+try{const c=localStorage.getItem(LS);st=c?Object.assign(defSt(),JSON.parse(c)):defSt()}catch(e){st=defSt()}
+function save(){try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}if(!mainRef)return;dirty=true;clearTimeout(saveT);saveT=setTimeout(()=>{const body=JSON.parse(JSON.stringify(st));chain=chain.then(()=>mainRef.set(body)).then(()=>{dirty=false}).catch(e=>{dirty=false;throw e}).catch(e=>{toast(e&&e.code==='quota_exceeded'?'Espacio lleno: borra algunas fotos.':'No se pudo sincronizar; se guardó en este dispositivo.')})},500)}
+async function initSync(){if(!window.claude||!window.claude.use)return;try{const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(u){try{const me=await u.me();if(me&&me.name)meName=me.name.split(' ')[0];renderHeader()}catch(e){}uid=await u.id()}if(!d||!uid)return;db=d;mainRef=db.doc('data/users/'+uid+'/plan');photoCol=db.doc('data/users/'+uid+'/media').collection('fotos');
+ const lt=setTimeout(()=>{if(sync!=='nube'){sync='lento';renderAjustes()}},10000);
+ mainRef.onSnapshot(s=>{clearTimeout(lt);if(s.metadata.hasPendingWrites||dirty)return;if(s.exists){const loc=st.settings||{},d=s.data();st=Object.assign(defSt(),d);st.settings=Object.assign({},defSt().settings,d.settings||{});let fix=false;if(!st.settings.gender&&loc.gender){st.settings.gender=loc.gender;fix=true}if(!st.settings.nick&&loc.nick){st.settings.nick=loc.nick;fix=true}try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}if(fix)save()}else if(Object.keys(st.done).length||st.weights.length||st.settings.gender)save();if(!s.metadata.fromCache&&!syncReady){sync='nube';syncReady=true;afterSplash(checkIntro)}renderAll()},()=>{clearTimeout(lt);sync='local';renderAjustes()});
+ photoCol.onSnapshot(q=>{photos=q.docs.map(x=>Object.assign({id:x.id},x.data())).sort((a,b)=>(a.at||'').localeCompare(b.at||''));renderProg()},()=>{});
+}catch(e){}}
+
+/* ---------- render ---------- */
+let sel=null,filt='todos';
+function renderHeader(){const t=todayIdx(),w=Math.max(1,Math.min(8,Math.floor(Math.max(0,t)/7)+1));$('#hello').textContent='Hola, '+(st.settings.nick||meName||'tú');
+ $('#phaseLine').textContent=t<0?'Arrancas el '+fmt(startD(),{day:'numeric',month:'long'}):t>55?'¡Reto completado! Brillaste 8 semanas':'Semana '+w+' de 8 · Fase '+PH[w-1].n+' · Día '+(t+1)+' de 56';
+ const tot=trainDays();$('#stats').innerHTML=`<div class="stat"><b>${streak()}</b><span>racha</span></div><div class="stat"><b>${doneCount()}/${tot}</b><span>entrenos</span></div><div class="stat"><b>${minutes()}</b><span>minutos</span></div>`;
+ let h='';for(let i=0;i<56;i++){const k=day(i).kind;const c=isDone(i)?'d':i===t?'t':k==='rest'?'r':i<t?'m':'';h+=`<i class="dot ${c}" title="Día ${i+1}"></i>`}$('#dots').innerHTML=h}
+
+function upcomingCheck(){const t=todayIdx();for(const c of CHECKS){const logged=st.weights.some(w=>w.d===c);if(logged)continue;if(c<=t&&t-c<=4)return{c,in:c-t};if(c>t&&c-t<=2)return{c,in:c-t}}return null}
+
+function renderHoy(){const t=todayIdx();let i=sel!=null?sel:Math.max(0,Math.min(55,t));const d=day(i);const ck=st.checks[i]||[];const done=isDone(i);
+ let ban='';const uc=upcomingCheck();const ic=SCALE_SVG.replace('class="sc"','width="28" height="28" style="flex:none"');
+ if(uc){ban+=uc.in>0?`<div class="banner w">${ic}<p><b>${uc.in===1?'Mañana':'Pasado mañana'} toca control.</b> Pásate por una droguería para pesarte (mejor en la mañana, antes de desayunar) y ten listas 2 fotos: de frente y de perfil.</p></div>`:`<div class="banner w">${ic}<p><b>${uc.c===0?'Punto de partida:':'Hoy toca control.'}</b> ${uc.c===0?'Esta semana pésate en una droguería, mide tu cintura, haz los 2 tests y toma tus fotos de inicio.':'Registra peso, cintura, tus 2 tests y 2 fotos.'}</p><button class="btn s k" data-act="checkin" data-c="${uc.c}">Registrar control</button></div>`}
+ const now=new Date(),[hh,mi]=(st.settings.time||'18:00').split(':').map(Number);
+ if(sel==null&&t>=0&&t<56&&!done&&d.kind!=='rest'&&(now.getHours()*60+now.getMinutes())>=hh*60+mi)ban+=`<div class="banner"><p><b>Ya pasó tu hora de entrenar.</b> Todavía estás a tiempo: son ${d.mins} minutos.</p></div>`;
+ if(!st.settings.calOk&&sel==null)ban+=`<div class="banner"><p><b>Activa los avisos en tu celular</b> para que te recuerde cada día y antes de cada control.</p><a class="btn s b" href="#ajustes">Activar</a></div>`;
+ const head=sel!=null&&sel!==t?`<p style="margin:0 0 12px"><a href="#hoy" data-act="today">← Volver a hoy</a></p>`:'';
+ const preStart=t<0&&sel==null?`<div class="banner"><p>El reto arranca el ${fmt(startD(),{weekday:'long',day:'numeric',month:'long'})}. Este es tu primer día.</p></div>`:'';
+ const fin=t>55&&sel==null?`<div class="banner"><p><b>¡Terminaste las 8 semanas!</b> Haz tu control final y mira tu antes y después en Progreso.</p></div>`:'';
+ const main=d.blocks[0].l[0];
+ let list='';let lastB=-1;
+ d.items.forEach(it=>{if(it.bi!==undefined&&it.bi!==lastB){lastB=it.bi;list+=`<div class="blk"><span>${esc(d.blocks[it.bi].n)}</span><span>${d.blocks[it.bi].R>1?d.blocks[it.bi].R+' rondas':''}</span></div>`}else if(it.bi===undefined&&lastB!==-2&&(it.id==='vac'||it.id==='cool')){lastB=-2;list+=`<div class="blk"><span>Cierre</span></div>`}
+  const on=ck.includes(it.id)||done;list+=`<label class="ck${on?' on':''}"><input type="checkbox" data-ck="${it.id}" ${on?'checked':''}><span class="box">${CHECK_SVG}</span><span class="th">${figSVG(it.ex)}</span><span><b>${esc(it.n)}</b><small>${esc(it.sub)}</small></span><button class="info" data-ex="${it.ex}" aria-label="Ver técnica de ${esc(it.n)}">Ver</button></label>`});
+ const q=QUOTES[i%QUOTES.length];
+ $('#v-hoy').innerHTML=head+preStart+fin+ban+`<div class="today"><div class="hero"><div class="meta"><span>${esc(fmt(dDate(i),{weekday:'long',day:'numeric',month:'long'}))} · Día ${i+1}</span><span>Semana ${d.w} · ${d.ph.n}</span></div><h2 style="font-size:clamp(32px,5vw,44px)">${esc(d.title)}</h2><div class="chips"><span class="chip o">${d.mins} min</span><span class="chip l">${esc(d.focus)}</span>${d.kind==='train'?`<span class="chip">${d.ph.w}s trabajo / ${d.ph.r}s descanso</span>`:''}${done?'<span class="chip m">Completado</span>':''}</div><div class="figbox">${figSVG(main,1)}</div>${capHTML(main)}<p class="quote">“${esc(q)}”</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" data-act="play" style="flex:1 1 200px;font-size:18px"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>${done?'Repetir entrenamiento':'Empezar con cronómetro'}</button>${done?`<button class="btn" data-act="undo">Desmarcar</button>`:`<button class="btn" data-act="markall">Marcar todo hecho</button>`}</div>${d.kind==='rest'?'<p class="sub" style="margin:0">Hoy descansa: el músculo se adapta en la recuperación. Si te provoca, haz este estiramiento suave.</p>':''}</div><div><h3>Tu sesión de hoy</h3><p class="sub" style="margin-bottom:6px">Marca cada bloque al terminarlo, o usa el cronómetro y se marca solo.</p><div class="list">${list}</div></div></div>`;
+ scanFigs()}
+
+function renderPlan(){const t=todayIdx();let h='';for(let w=0;w<8;w++){h+=`<div class="wk"><div class="lab"><b>Semana ${w+1}</b><span>${PH[w].n} · ${PH[w].w}/${PH[w].r}s · ${PH[w].R} rondas</span></div>`;for(let j=0;j<7;j++){const i=w*7+j,d=day(i);const c=isDone(i)?'done':d.kind==='rest'?'rest':i<t?'miss':'';h+=`<button class="cell ${c} ${i===t?'today':''}" data-day="${i}" aria-label="Día ${i+1}: ${esc(d.title)}"><span class="n">${dDate(i).getDate()}</span><span class="x">${esc(d.title)}</span>${CHECKS.includes(i)?SCALE_SVG:''}</button>`}h+='</div>'}
+ h+=`<p class="sub" style="margin-top:8px">Control final: ${esc(fmt(dDate(56),{weekday:'long',day:'numeric',month:'long'}))}, al día siguiente de terminar.</p>`;$('#planGrid').innerHTML=h}
+
+const BADGES=[['Primer paso','1 entreno',()=>doneCount()>=1],['Semana 1','6 entrenos de la semana 1',()=>[0,1,2,3,4,5].every(isDone)],['Racha de 5','5 seguidos',()=>bestStreak()>=5],['Mitad del reto','24 entrenos',()=>doneCount()>=24],['Imparable','Racha de 12',()=>bestStreak()>=12],['Constante','3 controles',()=>st.weights.length>=3],['Glow total','48 entrenos',()=>doneCount()>=48]];
+const BC=['var(--pink)','var(--lil)','var(--mint)','var(--butter)','var(--pink)','var(--lil)','var(--mint)'];
+const badgeSVG=(n,on)=>`<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="24" fill="${on?BC[n-1]:'var(--line)'}"/><path d="M28 12c1.8 9 3.4 10.6 12.4 12.4-9 1.8-10.6 3.4-12.4 12.4-1.8-9-3.4-10.6-12.4-12.4 9-1.8 10.6-3.4 12.4-12.4Z" fill="${on?'var(--bur)':'var(--fig2)'}"/><text x="44" y="50" text-anchor="middle" style="font:700 13px Fredoka;fill:#3d2443;stroke:none">${n}</text></svg>`;
+
+function renderProg(){const W=[...st.weights].sort((a,b)=>a.d-b.d);const t=todayIdx();const nextC=CHECKS.find(c=>!st.weights.some(w=>w.d===c)&&c>=Math.min(t,56)-4);
+ const dl=(a,b,u,inv)=>{if(a==null||b==null||a===''||b==='')return'';const d=a-b;if(!d)return'';const good=inv?d<0:d>0;return ` <span style="color:${good?'var(--mintd)':'var(--mut)'}">${d>0?'+':''}${(+d.toFixed(1))}${u}</span>`};
+ let rows=W.map((w,j)=>{const p=W[j-1]||{};return `<tr><td>${esc(fmt(dDate(w.d),{day:'numeric',month:'short'}))}</td><td class="r">${esc(w.kg)} kg</td><td class="r">${w.waist?esc(w.waist)+' cm'+dl(w.waist,p.waist,' cm',1):'—'}</td><td class="r">${w.plank?esc(w.plank)+' s'+dl(w.plank,p.plank,' s'):'—'}</td><td class="r">${w.sq?esc(w.sq)+dl(w.sq,p.sq,''):'—'}</td></tr>`}).join('');
+ const ph=photos.length?photos.slice().reverse().map(p=>`<div class="ph"><img alt="Foto ${esc(p.kind)}" src="${String(p.img||'').startsWith('data:image/')?p.img:''}"><div><span>${esc(fmt(dDate(+p.d||0),{day:'numeric',month:'short'}))} · ${esc(p.kind)}</span><button data-delph="${esc(p.id)}">Borrar</button></div></div>`).join(''):'<div class="empty">Aún no hay fotos. En cada control sube una de frente y otra de perfil, con la misma luz, ropa y distancia, para comparar.</div>';
+ const first=photos.find(p=>p.kind==='perfil')||photos[0],last=first?[...photos].reverse().find(p=>p.kind===first.kind):null;
+ const cmp=first&&last&&first.id!==last.id?`<div class="panel" style="margin-top:14px"><h3>Antes y ahora</h3><div class="photos" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px">${[first,last].map((p,j)=>`<div class="ph"><img alt="" src="${String(p.img).startsWith('data:image/')?p.img:''}"><div><span>${j?'Ahora':'Inicio'} · ${esc(fmt(dDate(+p.d||0),{day:'numeric',month:'short'}))}</span></div></div>`).join('')}</div></div>`:'';
+ $('#v-progreso').innerHTML=`<h2>Tu progreso</h2><p class="sub">Meta: mantener 55–56 kg mientras la cintura baja y tus tests suben. Así se ven los resultados aunque la báscula casi no se mueva.</p>
+ <div class="two"><div class="panel"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h3>Peso</h3><button class="btn s k" data-act="checkin" data-c="${nextC??Math.max(0,t)}">Registrar control</button></div><div class="fig" id="wfig"><svg id="wsvg"></svg></div>${W.length?`<div class="scroll"><table><thead><tr><th>Fecha</th><th class="r">Peso</th><th class="r">Cintura</th><th class="r">Plancha</th><th class="r">Sentadillas</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<p class="sub">En cada control registras: peso, cintura, plancha máxima y sentadillas en 1 minuto.</p>'}</div>
+ <div class="panel"><h3>Calendario de controles</h3><p class="sub" style="margin:4px 0 10px">Cada 2 semanas. Te aviso 2 días antes para que vayas a la droguería.</p><table><tbody>${CHECKS.map((c,j)=>{const w=st.weights.find(x=>x.d===c);return `<tr><td>${j===0?'Inicio':j===4?'Final':'Control '+j}</td><td>${esc(fmt(dDate(c),{weekday:'short',day:'numeric',month:'short'}))}</td><td class="r">${w?'<b style="color:var(--mintd)">Hecho</b>':c<t-4?'<span style="color:var(--mut)">Pendiente</span>':''}</td></tr>`}).join('')}</tbody></table>
+ <h3 style="margin-top:20px">Logros</h3><div class="badges" style="margin-top:10px">${BADGES.map((b,j)=>{const on=b[2]();return `<div class="bd ${on?'on':''}">${badgeSVG(j+1,on)}<b>${b[0]}</b><small>${b[1]}</small></div>`}).join('')}</div></div></div>
+ <div class="panel" style="margin-top:22px"><h3>Fotos de progreso</h3><p class="sub" style="margin:4px 0 12px">Se guardan en privado en tu cuenta; solo tú las ves, aunque compartas el enlace.</p><div class="photos">${ph}</div></div>${cmp}`;
+ drawW()}
+let wro;
+function drawW(){const s=$('#wsvg');if(!s)return;const box=$('#wfig');const draw=()=>{const Wd=s.clientWidth,H=s.clientHeight;if(!Wd)return;const W=[...st.weights].sort((a,b)=>a.d-b.d);const ks=W.map(w=>+w.kg);const lo=Math.floor(Math.min(54,...ks)-.5),hi=Math.ceil(Math.max(59,...ks)+.5);const Lm=40,R=16,T=14,B=28;const x=d=>Lm+(d/56)*(Wd-Lm-R),y=k=>T+(hi-k)/(hi-lo)*(H-T-B);
+ let g=`<rect x="${Lm}" y="${y(56)}" width="${Wd-Lm-R}" height="${y(55)-y(56)}" rx="6" fill="var(--lil)" opacity=".35"/><text x="${Wd-R}" y="${y(56)-6}" text-anchor="end">meta 55–56 kg</text>`;
+ for(let k=lo;k<=hi;k++){if((hi-lo)>8&&k%2)continue;g+=`<line x1="${Lm}" x2="${Wd-R}" y1="${y(k)}" y2="${y(k)}" stroke="var(--line)"/><text x="${Lm-8}" y="${y(k)+4}" text-anchor="end">${k}</text>`}
+ CHECKS.forEach((c,j)=>{if(Wd<520&&j%2)return;g+=`<text x="${x(c)}" y="${H-8}" text-anchor="${j===0?'start':j===4?'end':'middle'}">${esc(fmt(dDate(c),{day:'numeric',month:'short'}))}</text>`});
+ if(W.length){g+=`<path d="${W.map((w,j)=>(j?'L':'M')+x(w.d)+' '+y(+w.kg)).join('')}" fill="none" stroke="var(--pinkd)" stroke-width="3" stroke-linecap="round"/>`;W.forEach(w=>{g+=`<circle cx="${x(w.d)}" cy="${y(+w.kg)}" r="6" fill="var(--pink)" stroke="var(--card2)" stroke-width="2"/>`});const l=W[W.length-1];g+=`<text x="${Math.min(x(l.d)+8,Wd-60)}" y="${y(+l.kg)-10}" style="fill:var(--ink)">${esc(l.kg)} kg</text>`}
+ else g+=`<text x="${Wd/2}" y="${H/2}" text-anchor="middle">Registra tu peso de inicio para ver la línea</text>`;s.innerHTML=g};
+ if(wro)wro.disconnect();wro=new ResizeObserver(draw);wro.observe(box);draw()}
+
+function renderEx(){const zs=['todos',...Object.keys(ZN)];$('#filters').innerHTML=zs.map(z=>`<button data-f="${z}" class="${filt===z?'on':''}">${z==='todos'?'Todos':ZN[z]}</button>`).join('');
+ $('#exCards').innerHTML=Object.keys(EX).filter(id=>filt==='todos'||EX[id].z===filt).map(id=>`<button class="ex" data-ex="${id}"><span class="fb">${figSVG(id)}</span><b>${esc(EX[id].n)}</b><small>Trabaja: ${(EX[id].m||[]).map(z=>MZ[z]).join(' y ')}</small><span class="chip" style="align-self:flex-start">${ZN[EX[id].z]}</span></button>`).join('');scanFigs()}
+
+/* ---------- ciencia ---------- */
+const ICO={target:'<circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="5"/>',heart:'<path d="M16 27S5 20 5 12a5.5 5.5 0 0 1 11-1 5.5 5.5 0 0 1 11 1c0 8-11 15-11 15Z"/>',spine:'<path d="M16 4v24M11 8h10M10 14h12M11 20h10M12 26h8"/>',belt:'<rect x="4" y="11" width="24" height="10" rx="5"/><rect x="13" y="13" width="6" height="6" rx="1.5"/>',stairs:'<path d="M4 26h7v-6h7v-6h7V6"/>',egg:'<path d="M16 4c6 0 10 9 10 15a10 10 0 0 1-20 0C6 13 10 4 16 4Z"/>',tape:'<circle cx="12" cy="16" r="8"/><path d="M12 24h16v-5h-6"/>',star:'<path d="M16 4c1.5 7.5 3 9 10.5 10.5C19 16 17.5 17.5 16 25c-1.5-7.5-3-9-10.5-10.5C13 13 14.5 11.5 16 4Z"/>'};
+function renderCiencia(){const weeks=PH.map((p,w)=>{let tot=0,work=0;for(let j=0;j<7;j++){const d=day(w*7+j);if(d.kind!=='rest'){tot+=d.secs;work+=d.work}}return{tot:Math.round(tot/60),work:Math.round(work/60)}});
+ const A=(ico,bg,title,body,src)=>`<article><div class="ico" style="background:${bg}"><svg viewBox="0 0 32 32" fill="none" stroke="#3d2443" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ICO[ico]}</svg></div><div><h3>${title}</h3>${body}${src?`<p class="src">Fuentes: ${src}</p>`:''}</div></article>`;
+ const ln=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+ $('#v-ciencia').innerHTML=`<h2>La ciencia detrás de Glow Core</h2><p class="sub">Cada parte del plan tiene una razón. Esto es lo que dicen los estudios y cómo lo aplicamos.</p>
+ <div class="panel" style="margin-bottom:16px"><h3>Tu carga semana a semana</h3><p class="sub" style="margin:4px 0 0">Minutos totales por semana (y minutos de trabajo puro). La sobrecarga progresiva es lo que obliga al cuerpo a seguir adaptándose.</p><div class="week">${weeks.map((w,j)=>`<div><span>Semana ${j+1} · ${PH[j].n}</span><b>${w.tot} min</b><span>${w.work} min de trabajo · ${PH[j].w}/${PH[j].r}s</span></div>`).join('')}</div></div>
+ <div class="sci">
+ ${A('target','var(--pink)','Por qué no hacemos 500 abdominales','<p>Un ensayo de 2011 puso a adultos a hacer 7 ejercicios de abdomen, 5 días por semana durante 6 semanas. Ganaron resistencia, pero no perdieron más grasa abdominal que el grupo que no entrenó. Un estudio de 2023 sí encontró algo de uso de grasa local con abdominales de resistencia, así que el debate sigue abierto.</p><p><b>Cómo lo aplicamos:</b> el abdomen se entrena casi todos los días, pero junto con cardio por intervalos y piernas, que son los que más energía gastan.</p>',ln('https://pubmed.ncbi.nlm.nih.gov/21804427/','Vispute et al., 2011')+' · '+ln('https://pmc.ncbi.nlm.nih.gov/articles/PMC10680576/','Brobakken et al., 2023')+' · '+ln('https://www.nsca.com/contentassets/60c4deb55cd640549806ed8f3f170b9e/trainertips_spot-reduction.pdf','NSCA'))}
+ ${A('heart','var(--lil)','Por qué hay intervalos (HIIT)','<p>Un metaanálisis de 39 estudios concluyó que el entrenamiento por intervalos reduce la grasa total, la abdominal y la visceral. Otros análisis muestran que no es mágicamente superior al cardio continuo: lo que importa es hacerlo con constancia.</p><p><b>Cómo lo aplicamos:</b> dos días de intervalos a la semana porque caben en 25 minutos en tu sala, sin salir de casa.</p>',ln('https://pubmed.ncbi.nlm.nih.gov/29127602/','Maillard et al., 2018')+' · '+ln('https://pmc.ncbi.nlm.nih.gov/articles/PMC10624584/','metaanálisis 2023'))}
+ ${A('spine','var(--mint)','Por qué plancha lateral y bird dog','<p>Son parte del "Big 3" del Dr. Stuart McGill, investigador de biomecánica de la columna: abdominal corto, plancha lateral y bird dog. Construyen un core estable que protege la espalda baja.</p><p><b>Cómo lo aplicamos:</b> aparecen cada semana. Un core estable es lo que sostiene el abdomen "adentro" todo el día.</p>',ln('https://www.health.harvard.edu/staying-healthy/three-moves-for-better-spine-health','Harvard Health'))}
+ ${A('belt','var(--butter)','Por qué el vacío abdominal','<p>Estudios con electromiografía muestran que al meter el ombligo el transverso abdominal se activa antes que los demás músculos del abdomen. Con ecografía se ha visto que entrenarlo aumenta su grosor. Es el músculo que funciona como una faja natural.</p><p><b>Cómo lo aplicamos:</b> 3 días por semana, de 15 a 30 segundos por serie. No quema grasa: mejora el control del abdomen y la postura.</p>',ln('https://pmc.ncbi.nlm.nih.gov/articles/PMC9449087/','estudio de activación')+' · '+ln('https://pmc.ncbi.nlm.nih.gov/articles/PMC4339139/','estudio de grosor del transverso'))}
+ ${A('stairs','var(--pink)','Por qué cambian los tiempos cada semana','<p>La Organización Mundial de la Salud recomienda 75 a 150 minutos semanales de actividad vigorosa (o 150 a 300 de moderada) y fortalecer los músculos al menos 2 días por semana.</p><p><b>Cómo lo aplicamos:</b> empiezas con 30 s de trabajo y 30 s de descanso y terminas con 45 s y 15 s, más rondas. Fortaleces músculo 5 días por semana, por encima del mínimo.</p>',ln('https://www.who.int/mediacentre/factsheets/fs385/es/','OMS, actividad física'))}
+ ${A('egg','var(--lil)','Proteína para que se note el músculo','<p>Un metaanálisis de 49 estudios encontró que la proteína mejora las ganancias de músculo con entrenamiento de fuerza, y que el beneficio se estanca alrededor de 1,6 g por kilo al día. Para 55 kg son unos 88 g diarios.</p><p><b>En comida real:</b> 2 huevos (unos 12 g), una pechuga mediana (unos 30 g), un plato de fríjoles o lentejas (unos 15 g), una lata de atún (unos 25 g), un vaso de leche (unos 8 g). Repártela en todas tus comidas.</p>',ln('https://pubmed.ncbi.nlm.nih.gov/28698222/','Morton et al., 2018'))}
+ ${A('tape','var(--mint)','Cómo vas a ver los resultados','<p>Como no buscas bajar de peso, la báscula casi no se va a mover. Por eso el progreso se mide con 4 cosas: centímetros de cintura, segundos de plancha, sentadillas en 1 minuto y fotos con la misma luz.</p><p><b>Qué esperar:</b> semanas 1 y 2, más control del abdomen y menos hinchazón; semanas 3 a 5, más resistencia (la plancha dura más); semanas 6 a 8, mejor postura y cintura más definida en las fotos. Cada cuerpo responde a su ritmo.</p>','')}
+ ${A('star','var(--butter)','Lo que no se ve pero suma','<p>Dormir 7 a 9 horas, tomar agua, comer despacio y no abusar de gaseosas ni fritos reduce la hinchazón, que en cuerpos delgados es gran parte de la "barriga". Si sientes dolor agudo en espalda o articulaciones, usa la versión fácil y consulta a un médico si sigue.</p>','')}
+ </div>`}
+
+function gcal(text,i,time,recur,details){const d=dDate(i);const [h,m]=time.split(':').map(Number);const a=new Date(d.getFullYear(),d.getMonth(),d.getDate(),h,m),b=new Date(a.getTime()+30*60000);const f=x=>x.getFullYear()+pad(x.getMonth()+1)+pad(x.getDate())+'T'+pad(x.getHours())+pad(x.getMinutes())+'00';let tz='America/Bogota';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz}catch(e){}return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(text)+'&dates='+f(a)+'/'+f(b)+'&ctz='+encodeURIComponent(tz)+(recur?'&recur='+encodeURIComponent(recur):'')+'&details='+encodeURIComponent(details)}
+function renderAjustes(){const s=st.settings;const t=s.time||'18:00';const e=dDate(55),until=e.getFullYear()+pad(e.getMonth()+1)+pad(e.getDate());
+ const inApp=STANDALONE()||installState==='installed';
+ const syncTxt=sync==='nube'?'Tu progreso está sincronizado con tu cuenta de Claude.':sync==='lento'?'No pude conectar con tu cuenta todavía; lo que hagas se guarda en este dispositivo.':'Tu progreso se guarda en este dispositivo.';
+ let inst='';
+ if(inApp)inst=`<p class="chip m" style="display:inline-block">Glow Core ya está instalada en este ${DEV==='desktop'?'computador':'dispositivo'}</p><p class="hint">Ábrela siempre desde su ícono con la esferita.</p>`;
+ else if(installState==='available')inst=`<p><button class="btn p" data-act="install">Instalar en este computador</button></p>`;
+ else if(bip)inst=`<p><button class="btn p" data-act="pwainstall">Instalar Glow Core</button></p><p class="hint">Queda en tu pantalla de inicio con la esferita y funciona aunque no tengas internet.</p>`;
+ else if(DEV==='ios')inst=ON_WEB?`<ol class="steps"><li>Toca <b>Compartir</b> (el cuadrado con la flecha hacia arriba).</li><li>Toca <b>Agregar a pantalla de inicio</b>.</li><li>Toca <b>Agregar</b>. Queda con la esferita.</li></ol>`:`<ol class="steps"><li>Abre <b>Safari</b> y entra a <b>${PUBLIC_URL.replace('https://','')}</b></li><li>Toca <b>Compartir</b> (el cuadrado con la flecha hacia arriba).</li><li>Toca <b>Agregar a pantalla de inicio</b> → <b>Agregar</b>.</li></ol>`;
+ else if(DEV==='android')inst=ON_WEB?`<ol class="steps"><li>Toca el menú <b>⋮</b> de Chrome (arriba a la derecha).</li><li>Toca <b>Instalar app</b> y confirma.</li></ol>`:`<ol class="steps"><li>Abre <b>Chrome</b> y entra a <b>${PUBLIC_URL.replace('https://','')}</b></li><li>Toca <b>Instalar Glow Core</b> en Avisos, o el menú <b>⋮</b> → <b>Instalar app</b>.</li></ol>`;
+ else inst=ON_WEB?`<ol class="steps"><li>En la barra de direcciones de Chrome o Edge, toca el ícono de <b>Instalar</b> (una pantallita con una flecha).</li><li>O abre el menú <b>⋮</b> → <b>Instalar Glow Core</b>.</li></ol>`:`<ol class="steps"><li>Abre <b>${PUBLIC_URL.replace('https://','')}</b> en Chrome o Edge.</li><li>Toca <b>Instalar</b> en la barra de direcciones.</li></ol>`;
+ const gl=`<label>Hora de entrenar<input type="time" id="sTime" value="${esc(t)}"></label><div class="links"><a class="btn b" target="_blank" rel="noopener" data-cal href="${gcal('Glow Core: hora de entrenar',Math.max(0,Math.min(55,todayIdx())),t,'RRULE:FREQ=DAILY;UNTIL='+until,'Abre Glow Core y haz la rutina de hoy. Un check a la vez.')}">Recordatorio diario de entreno</a><a class="btn" target="_blank" rel="noopener" data-cal href="${gcal('Pasado mañana te pesas: pasa por una droguería',12,'09:00','RRULE:FREQ=DAILY;INTERVAL=14;COUNT=4','En 2 días es tu control de Glow Core. Pésate en una báscula de droguería (en la mañana, antes de desayunar) y ten listas fotos de frente y perfil.')}">Aviso 2 días antes de cada control</a><a class="btn" target="_blank" rel="noopener" data-cal href="${gcal('Glow Core: día de control',14,'09:00','RRULE:FREQ=DAILY;INTERVAL=14;COUNT=3','Registra peso, cintura, plancha máxima, sentadillas en 1 minuto y 2 fotos.')}">Días de control (cada 2 semanas)</a></div><p class="hint">Se abren en Google Calendar y tu ${DEV==='desktop'?'calendario':'celular'} te avisa.</p>`;
+ let rem='';
+ if(desk&&desk.notification)rem=(notifState==='granted'?'<p class="chip m" style="display:inline-block">Notificaciones activadas en este computador</p><p class="hint">Te aviso a tu hora de entrenar y 2 días antes de cada control mientras Glow Core esté abierta.</p>':'<p><button class="btn b" data-act="notif">Activar notificaciones en este computador</button></p>')+gl;
+ else if(DEV==='ios')rem=`<p class="hint">Agrega todos los avisos al calendario de tu ${/iPad/.test(UA)?'iPad':'iPhone'} con un toque: cada día a las 6:00 p. m. y 2 días antes de cada pesaje.</p><div class="links"><a class="btn b" data-cal href="${ICS_URL}">Agregar avisos a mi calendario</a></div><p class="hint">Se abre el Calendario: toca <b>Agregar todo</b>.</p>`;
+ else rem=gl;
+ $('#v-ajustes').innerHTML=`<h2>Avisos y ajustes</h2><p class="sub">${syncTxt}</p>
+ <div class="two" style="margin-bottom:22px"><div class="panel">${inApp?'<h3>Tu app</h3>':'<h3>Instala Glow Core aquí</h3>'}${inst}</div>
+ <div class="panel form"><h3>Avisos en tu ${DEV==='desktop'?'computador':DEV==='ios'&&/iPad/.test(UA)?'iPad':'celular'}</h3>${rem}</div></div>
+ <div class="panel" style="margin-bottom:22px"><h3>Comparte Glow Core</h3><p class="sub" style="margin:4px 0 12px">Es gratis y abierta: cualquiera puede abrir este enlace e instalarla en su celular, tablet o computador.</p><div class="url"><code>${PUBLIC_URL}</code><button class="btn s k" data-act="copyurl">Copiar enlace</button></div></div>
+ <div class="two"><div class="panel form"><h3>Preferencias</h3><label>Tu nombre<input type="text" id="sNick" maxlength="24" value="${esc(s.nick)}" placeholder="${esc(meName||'Tu nombre')}"></label>
+ <label>Cómo te identificas<select id="sGen" style="font-size:16px;border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:11px 12px;min-height:46px"><option value="">Sin elegir</option>${Object.entries(GEN).map(([k,v])=>`<option value="${k}" ${s.gender===k?'selected':''}>${v}</option>`).join('')}</select><span class="hint">Lo usamos para saludarte bien: bienvenido, bienvenida o una forma neutral.</span></label>
+ <label class="sw">Voz que anuncia cada ejercicio<input type="checkbox" id="sVoice" ${s.voice?'checked':''}></label>
+ <label class="sw">Pitidos en los últimos 3 segundos<input type="checkbox" id="sSound" ${s.sound?'checked':''}></label>
+ <label>Fecha de inicio del reto<input type="text" id="sStart" value="${esc(st.start)}" inputmode="numeric"><span class="hint">Formato año-mes-día. Cámbiala solo si quieres reiniciar el reto en otra fecha.</span></label>
+ <button class="btn" data-act="reset" style="align-self:flex-start">Reiniciar progreso</button></div></div>`}
+
+function renderAll(){if(!st)return;renderHeader();renderHoy();renderPlan();renderProg();renderAjustes()}
+
+/* ---------- modales ---------- */
+const md=$('#md'),mdc=$('#mdc');
+const openMd=h=>{mdc.innerHTML=h;md.classList.add('on');scanFigs();const f=mdc.querySelector('button,input');f&&f.focus()};
+const closeMd=()=>md.classList.remove('on');
+md.addEventListener('click',e=>{if(e.target===md||e.target.closest('[data-close]'))closeMd()});
+function exModal(id){const e=EX[id];openMd(`<div class="hd"><div><span class="chip l">${ZN[e.z]}</span><h2 style="margin-top:6px">${esc(e.n)}</h2></div><button class="x" data-close aria-label="Cerrar">×</button></div><div class="big">${figSVG(id,1)}</div>${capHTML(id)}<div class="why"><b>Por qué está en tu plan:</b> ${esc(e.sci)}</div><h3>Cómo hacerlo</h3><ol class="steps">${e.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p><b>Error común:</b> ${esc(e.x)}</p><p><b>Versión más fácil:</b> ${esc(e.f)}</p><p><b>Respiración:</b> suelta el aire en el esfuerzo y nunca lo contengas.</p><p style="margin-top:14px"><a class="btn b" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.yt)}">Ver videos de la técnica en YouTube</a></p>`)}
+function checkinModal(c){openMd(`<div class="hd"><div><h2>${c===0?'Control de inicio':c>=56?'Control final':'Control de la semana '+(c/7+1)}</h2><p class="sub" style="margin:4px 0 0">${esc(fmt(dDate(c),{weekday:'long',day:'numeric',month:'long'}))}</p></div><button class="x" data-close aria-label="Cerrar">×</button></div>
+ <form class="form" id="ciF"><div class="grid2f"><label>Peso (kg)<input type="number" id="ciKg" step="0.1" min="35" max="120" required inputmode="decimal" placeholder="56.0"></label><label>Cintura (cm)<input type="number" id="ciW" step="0.5" min="40" max="130" inputmode="decimal" placeholder="74"></label></div>
+ <span class="hint">Pésate en la droguería en la mañana, antes de desayunar. Mide la cintura a la altura del ombligo, relajado, después de botar el aire.</span>
+ <div class="grid2f"><label>Plancha máxima (s)<input type="number" id="ciPl" min="0" max="900" inputmode="numeric" placeholder="45"></label><label>Sentadillas en 1 min<input type="number" id="ciSq" min="0" max="150" inputmode="numeric" placeholder="30"></label></div>
+ <span class="hint">Tests opcionales: sostén la plancha hasta que pierdas la forma y cuenta sentadillas bien hechas en 60 segundos. Haz los dos descansado.</span>
+ <label>Foto de frente<input type="file" id="ciP1" accept="image/*"></label><label>Foto de perfil<input type="file" id="ciP2" accept="image/*"></label>
+ <button class="btn p" type="submit">Guardar control</button></form>`);
+ $('#ciF').addEventListener('submit',async e=>{e.preventDefault();const kg=parseFloat($('#ciKg').value);if(!(kg>30))return;const num=id=>{const v=parseFloat($(id).value);return v>0?v:null};st.weights=st.weights.filter(w=>w.d!==c);st.weights.push({d:c,kg:Math.round(kg*10)/10,waist:num('#ciW'),plank:num('#ciPl'),sq:num('#ciSq'),at:new Date().toISOString()});save();
+  const fs=[[$('#ciP1').files[0],'frente'],[$('#ciP2').files[0],'perfil']].filter(x=>x[0]);closeMd();renderAll();toast('Control guardado. ¡Vas brillando!');
+  for(const [f,kind] of fs){try{const img=await shrink(f);const p={d:c,kind,img,at:new Date().toISOString()};if(photoCol){await photoCol.add(p)}else{photos.push(Object.assign({id:'l'+Date.now()},p));try{localStorage.setItem(LS+'p',JSON.stringify(photos))}catch(er){toast('La foto no cabe en este dispositivo; abre la app desde claude.ai para guardarla en tu cuenta.')}renderProg()}}catch(er){toast('No se pudo guardar la foto.')}}})}
+function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{let q=.75,m=760,out;for(let k=0;k<4;k++){const sc=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);if(out.length<200000)break;q-=.12;m-=120}URL.revokeObjectURL(u);res(out)};im.onerror=rej;im.src=u})}
+try{if(!window.claude){const p=localStorage.getItem(LS+'p');if(p)photos=JSON.parse(p)}}catch(e){}
+
+/* ---------- reproductor con cronómetro ---------- */
+let P=null,wake=null,AC=null,MASTER=null;
+const mf=m=>440*2**((m-69)/12);
+function ac(){try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();MASTER=AC.createGain();MASTER.gain.value=.9;const dl=AC.createDelay();dl.delayTime.value=.14;const fb=AC.createGain();fb.gain.value=.22;const wet=AC.createGain();wet.gain.value=.28;MASTER.connect(AC.destination);MASTER.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(AC.destination)}if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+document.addEventListener('pointerdown',()=>ac(),{passive:true});
+function tone(f,t0,dur,vol,type,f2){const c=AC,o=c.createOscillator(),h=c.createOscillator(),g=c.createGain(),hg=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+dur*.8);h.type='sine';h.frequency.setValueAtTime(f*3,t0);hg.gain.value=.12;o.connect(g);h.connect(hg);hg.connect(g);g.connect(MASTER);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.012);g.gain.exponentialRampToValueAtTime(.0006,t0+dur);o.start(t0);h.start(t0);o.stop(t0+dur+.05);h.stop(t0+dur+.05)}
+const seq=(ms,gap,dur,vol,type,at=0)=>{const t=AC.currentTime+.02+at;ms.forEach((m,j)=>{if(Array.isArray(m))m.forEach(x=>tone(mf(x),t+j*gap,dur,vol*.7,type));else tone(mf(m),t+j*gap,dur,vol,type)})};
+const sparkle=(n,at=0)=>{const t=AC.currentTime+.02+at;for(let j=0;j<n;j++)tone(1800+Math.random()*2600,t+j*.045,.18,.035,'sine')};
+const SFX={
+ pop:()=>tone(900,AC.currentTime,.09,.12,'sine',520),
+ tick:last=>tone(last?1568:1175,AC.currentTime,.1,.1,'triangle'),
+ exStart:()=>seq([79,84],.11,.55,.15),
+ exEnd:()=>{seq([84,88,91,96],.06,.4,.08);sparkle(5,.2)},
+ rest:()=>seq([76,72],.17,.7,.09),
+ bubble:()=>{tone(420,AC.currentTime,.16,.12,'sine',950);tone(520,AC.currentTime+.16,.16,.1,'sine',1100)},
+ start:()=>{seq([72,76,79,84],.12,.6,.13);seq([[72,76,79,84]],.1,1.1,.12,'sine',.5);sparkle(8,.6)},
+ day:()=>{seq([72,76,79,84,79,84],.13,.55,.13,'triangle');seq([[72,76,79,84,88]],.1,1.6,.11,'sine',.8);sparkle(14,.9)},
+ week:()=>{seq([72,76,79,77,81,84,79,83,86,84,88,91,96],.1,.5,.12,'triangle');seq([[72,79,84,88,91]],.1,2,.12,'sine',1.35);sparkle(24,1.3)},
+ badge:()=>{seq([88,91,96,100],.09,.6,.1);sparkle(10,.3)},
+ levelup:()=>{seq([67,72,76,79,84,88],.07,.45,.11,'triangle');seq([[76,79,84]],.1,1,.1,'sine',.45)}
+};
+const sfx=(k,a)=>{if(!st.settings.sound)return;try{if(!ac())return;SFX[k](a)}catch(e){}};
+const CHEERS=['¡Vamos, tú puedes!','¡Eso es, sigue así!','¡Ya vas por la mitad!','¡Qué bien lo haces!','¡No pares, estás brillando!','¡Fuerza, ya casi!'];
+const say=t=>{if(!st.settings.voice)return;try{const sy=window.speechSynthesis;if(!sy)return;sy.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';const v=sy.getVoices().find(v=>/^es/i.test(v.lang));if(v)u.voice=v;u.rate=1.05;sy.speak(u)}catch(e){}};
+function startPlayer(i){const d=day(i);P={i,d,S:d.steps,j:0,end:0,left:0,paused:false,cnt:{},half:false,last:-1};$('#pl').classList.add('on');document.body.style.overflow='hidden';try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>wake=w).catch(()=>{})}catch(e){}sfx('start');goStep(0)}
+const resetIco=()=>{$('#plIco').innerHTML='<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';$('#plPlay').setAttribute('aria-label','Pausar')};
+function goStep(j){if(j<0)j=0;if(j>=P.S.length)return finish();P.j=j;const s=P.S[j];P.left=s.t;P.end=performance.now()+s.t*1000;P.half=false;P.last=-1;const e=EX[s.ex];
+ $('#pl').classList.toggle('rest',s.k!=='work');$('#plLbl').textContent=s.lab;$('#plName').textContent=s.k==='work'?e.n:s.k==='prep'?'Prepárate: '+e.n:'Sigue: '+e.n;
+ $('#plCue').textContent=s.k==='work'?e.s[e.s.length>2?2:0]+(e.u?' Cambia de lado a la mitad.':''):e.s[0];
+ const nx=P.S.slice(j+1).find(x=>x.k==='work');$('#plNext').textContent=nx?'Después: '+EX[nx.ex].n:'Último ejercicio';
+ $('#plFig').innerHTML=figSVG(s.ex,1);scanFigs();const sv=$('#plFig svg');vis.add(sv);
+ $('#plBar').style.width=(j/P.S.length*100)+'%';if(j>0)sfx(s.k==='work'?'exStart':'rest');$('#plArc').style.stroke=s.k==='work'?'var(--pink)':'var(--lild)';
+ say(s.k==='work'?e.n:s.k==='prep'?'¡Día '+(P.i+1)+'! '+P.d.title+'. Empezamos con '+e.n:(s.lab==='Descanso'||s.lab==='Respira'?'Descansa. Sigue '+e.n:s.lab+'. Sigue '+e.n));tick()}
+function tick(){if(!P||P.paused)return;const s=P.S[P.j];const left=Math.max(0,(P.end-performance.now())/1000);const Lc=Math.ceil(left);$('#plT').textContent=mmss(Lc);$('#plArc').setAttribute('stroke-dashoffset',(276.5*(1-left/s.t)).toFixed(1));
+ if(Lc!==P.last){P.last=Lc;if(Lc<=3&&Lc>0)sfx('tick',Lc===1)}if(s.k==='work'&&!P.half&&left<=s.t/2){P.half=true;if(EX[s.ex].u){sfx('bubble');say('Cambia de lado')}else if(s.t>=30&&Math.random()<.6)say(CHEERS[Math.floor(Math.random()*CHEERS.length)])}
+ if(left<=0){if(s.k==='work'&&s.it){P.cnt[s.it]=(P.cnt[s.it]||0)+1;if(P.cnt[s.it]>=s.need)addCheck(P.i,s.it)}if(s.k==='work')sfx('exEnd');goStep(P.j+1);return}P.raf=requestAnimationFrame(tick)}
+function togglePause(){if(!P)return;P.paused=!P.paused;if(P.paused){P.left=(P.end-performance.now())/1000;cancelAnimationFrame(P.raf);$('#plIco').innerHTML='<path d="M7 4v16l13-8z"/>';$('#plPlay').setAttribute('aria-label','Continuar')}else{P.end=performance.now()+P.left*1000;resetIco();tick()}}
+function closePlayer(){if(!P)return;cancelAnimationFrame(P.raf);P=null;$('#pl').classList.remove('on');document.body.style.overflow='';try{speechSynthesis.cancel()}catch(e){}try{wake&&wake.release()}catch(e){}renderAll()}
+function addCheck(i,id){const c=st.checks[i]||(st.checks[i]=[]);if(!c.includes(id))c.push(id);save()}
+function complete(i,min){st.done[i]={at:new Date().toISOString(),min:min||day(i).mins,feel:(st.done[i]||{}).feel||null};st.checks[i]=day(i).items.map(x=>x.id);save()}
+function finish(){const i=P.i,d=P.d;cancelAnimationFrame(P.raf);P=null;$('#pl').classList.remove('on');document.body.style.overflow='';try{wake&&wake.release()}catch(e){}complete(i,d.mins);say('¡Terminaste! Excelente trabajo.');renderAll();afterComplete(i)}
+$('#plX').onclick=()=>{closePlayer()};
+$('#plPlay').onclick=togglePause;$('#plNx').onclick=()=>{if(P){cancelAnimationFrame(P.raf);P.paused=false;resetIco();goStep(P.j+1)}};
+$('#plPrev').onclick=()=>{if(P){cancelAnimationFrame(P.raf);P.paused=false;resetIco();goStep(P.j-1)}};
+document.addEventListener('keydown',e=>{if(P){if(e.key===' '){e.preventDefault();togglePause()}else if(e.key==='ArrowRight')$('#plNx').click();else if(e.key==='ArrowLeft')$('#plPrev').click();else if(e.key==='Escape')closePlayer()}else if(e.key==='Escape')closeMd()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&P&&!P.paused){cancelAnimationFrame(P.raf);tick()}});
+
+function confetti(){if(RM)return;const c=$('#cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#ff9cc7','#cdb8ff','#aee9d1','#ffe39a','#ffffff'];const ps=Array.from({length:150},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,r:Math.random()*6,c:cols[Math.floor(Math.random()*5)],a:Math.random()*6}));let n=0;const f=()=>{x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.beginPath();x.ellipse(0,0,4+p.r/2,2.6,0,0,7);x.fill();x.restore()});if(++n<160)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)};f()}
+
+/* ---------- celebraciones ---------- */
+const GEN={hombre:'Hombre',mujer:'Mujer',nobinario:'No binario',otro:'Otro',nodecir:'Prefiero no decirlo'};
+const gw=(m,f,n)=>{const g=st.settings.gender;return g==='hombre'?m:g==='mujer'?f:n};
+const welcome=()=>gw('Bienvenido','Bienvenida','Te damos la bienvenida');
+let obG=null;
+function onboardHTML(){const nm=st.settings.nick||meName||'';obG=st.settings.gender||null;return `${celArt('#ffb8d6','¡Hola!')}<span class="kick">Tu registro</span><h2>Antes de empezar, cuéntanos de ti</h2><form class="celform" id="obF"><label>¿Cómo te llamas?<input type="text" id="obN" maxlength="24" required value="${esc(nm)}" placeholder="Tu nombre" autocomplete="given-name"></label><div class="lb" id="obL">¿Cómo te identificas?<div class="gopts" role="radiogroup" aria-labelledby="obL">${Object.entries(GEN).map(([k,v])=>`<button type="button" role="radio" aria-checked="${obG===k}" class="${obG===k?'on':''}" data-g="${k}">${v}</button>`).join('')}</div></div><button class="btn p" type="submit" style="align-self:center;min-width:220px">Guardar y empezar</button></form>`}
+
+const ORD=['primera','segunda','tercera','cuarta','quinta','sexta','séptima','octava'];
+const celQ=[];let celOn=false;
+const cel=()=>{st.cel=st.cel||{};['weeks','badges','intro'].forEach(k=>{if(!Array.isArray(st.cel[k]))st.cel[k]=[]});return st.cel};
+function celArt(col,txt){let rays='';for(let j=0;j<16;j++){const a=j*22.5*Math.PI/180,b=(j*22.5+9)*Math.PI/180;rays+=`<path d="M100 100L${(100+98*Math.cos(a)).toFixed(1)} ${(100+98*Math.sin(a)).toFixed(1)}L${(100+98*Math.cos(b)).toFixed(1)} ${(100+98*Math.sin(b)).toFixed(1)}Z" fill="${j%2?'#cdb8ff':'#ffb8d6'}" opacity=".45"/>`}
+ const fl=[[4,8,'#ff9cc7','h'],[82,4,'#cdb8ff','s'],[90,70,'#aee9d1','h'],[0,74,'#ffe39a','s'],[44,-6,'#ffe39a','s']].map((f,j)=>`<svg class="fl" style="left:${f[0]}%;top:${f[1]}%;width:34px;height:34px;animation-delay:${j*.5}s" viewBox="0 0 32 32">${f[3]==='h'?`<path d="M16 28S4 20 4 12a6 6 0 0 1 12-1 6 6 0 0 1 12 1c0 8-12 16-12 16Z" fill="${f[2]}"/>`:`<path d="M16 2c2 9 4 11 14 14-10 3-12 5-14 14-2-9-4-11-14-14 10-3 12-5 14-14Z" fill="${f[2]}"/>`}</svg>`).join('');
+ return `<div class="celart">${fl}<svg viewBox="0 0 200 200"><g class="rays">${rays}</g><g class="medal"><circle cx="100" cy="100" r="64" fill="${col}"/><circle cx="100" cy="100" r="52" fill="none" stroke="var(--bur)" stroke-opacity=".45" stroke-width="5" stroke-dasharray="1 10" stroke-linecap="round"/><path d="M100 52c4 22 8 26 30 30-22 4-26 8-30 30-4-22-8-26-30-30 22-4 26-8 30-30Z" fill="var(--bur)"/><text x="100" y="142" text-anchor="middle" style="font:700 22px Fredoka;fill:var(--bur);stroke:none">${esc(txt)}</text></g></svg></div>`}
+function celebrate(items){celQ.push(...items);if(!celOn)nextCel()}
+function nextCel(){const el=$('#cel'),c=celQ.shift();if(!c){el.classList.remove('on');celOn=false;document.body.style.overflow='';return}celOn=true;document.body.style.overflow='hidden';let h='',snd='day';
+ if(c.type==='setup'){snd='levelup';$('#celbox').innerHTML=onboardHTML();el.classList.add('on');sfx(snd);setTimeout(()=>{const n=$('#obN');n&&n.focus()},100);return}
+ if(c.type==='day'){const d=day(c.i);h=`${celArt('#ff9cc7','Día '+(c.i+1))}<span class="kick">Día completado</span><h2>¡Lo hiciste increíble!</h2><p class="big2">${d.mins} minutos más · racha de ${streak()} ${streak()===1?'día':'días'}</p><p class="big2" style="margin-top:6px">¿Cómo te sentiste?</p><div class="acts">${[['facil','Fácil'],['bien','Bien'],['duro','Muy duro']].map(f=>`<button class="btn ${f[0]==='bien'?'p':''}" data-feel="${f[0]}" data-i="${c.i}">${f[1]}</button>`).join('')}</div>`}
+ else if(c.type==='week'){snd='week';const w=c.w;let n=0,m=0;for(let j=0;j<7;j++){const i=(w-1)*7+j;if(st.done[i]){n++;m+=st.done[i].min||0}}h=`${celArt('#cdb8ff','Semana '+w)}<span class="kick">${w===8?'¡Reto completo!':'¡Semana superada!'}</span><h2>${w===8?'¡Lo lograste! 8 semanas de Glow Core':'¡Wow! Completaste tu '+ORD[w-1]+' semana'}</h2><p class="big2">${n} entrenos y ${m} minutos esta semana.${w<8?' Lo que viene: semana '+(w+1)+', fase '+PH[w].n+'.':' Haz tu control final y mira tu antes y después.'}</p><div class="acts"><button class="btn p" data-act="celnext">¡Seguir brillando!</button></div>`}
+ else if(c.type==='badge'){snd='badge';const b=BADGES[c.b];h=`${celArt(BC[c.b].replace('var(--pink)','#ff9cc7').replace('var(--lil)','#cdb8ff').replace('var(--mint)','#aee9d1').replace('var(--butter)','#ffe39a'),'Medalla')}<span class="kick">Nueva medalla</span><h2>${esc(b[0])}</h2><p class="big2">${esc(b[1])}. Mírala en Progreso.</p><div class="acts"><button class="btn p" data-act="celnext">¡Me encanta!</button></div>`}
+ else if(c.type==='intro'){snd='levelup';const w=c.w,ph=PH[w-1];const ids=new Set(),prev=new Set();for(let j=0;j<7;j++){day((w-1)*7+j).blocks.forEach(b=>b.l.forEach(x=>ids.add(x)));if(w>1)day((w-2)*7+j).blocks.forEach(b=>b.l.forEach(x=>prev.add(x)))}const nw=[...ids].filter(x=>w>1&&!prev.has(x));
+  h=`${celArt('#aee9d1',w===1?'¡Hola!':'Semana '+w)}<span class="kick">Semana ${w} · ${ph.n}</span><h2>${w===1?welcome()+' a Glow Core, '+esc(st.settings.nick||meName||''):'¡Arranca tu semana '+w+'!'}</h2><p class="big2">${w===1?'8 semanas, un check a la vez. Esta semana: ':'Esta semana sube el nivel: '}${ph.w} s de trabajo, ${ph.r} s de descanso y ${ph.R} rondas.</p>${nw.length?`<p class="big2">Ejercicios nuevos: ${nw.map(x=>esc(EX[x].n)).join(', ')}</p>`:''}<div class="acts"><button class="btn p" data-act="celnext">¡A brillar!</button></div>`}
+ $('#celbox').innerHTML=h;el.classList.add('on');$('#celbox').style.animation='none';void $('#celbox').offsetWidth;$('#celbox').style.animation='';sfx(snd);if(c.type!=='intro')confetti();const b=$('#celbox button');b&&b.focus()}
+function afterComplete(i){const q=[{type:'day',i}],C=cel();const w=Math.floor(i/7)+1;let full=true;for(let j=0;j<7;j++){const k=(w-1)*7+j;if(day(k).kind!=='rest'&&!isDone(k))full=false}if(full&&!C.weeks.includes(w)){C.weeks.push(w);q.push({type:'week',w})}
+ BADGES.forEach((b,j)=>{if(b[2]()&&!C.badges.includes(j)){C.badges.push(j);q.push({type:'badge',b:j})}});save();celebrate(q)}
+let introDone=false;
+function checkIntro(){if(introDone)return;introDone=true;const t=todayIdx();if(t<0||t>55)return;const w=Math.floor(t/7)+1,C=cel();BADGES.forEach((b,j)=>{if(b[2]()&&!C.badges.includes(j))C.badges.push(j)});const q=[];if(!st.settings.gender)q.push({type:'setup'});if(!C.intro.includes(w)){C.intro.push(w);q.push({type:'intro',w})}save();if(q.length)celebrate(q)}
+
+/* ---------- instalar en dispositivos y notificaciones de escritorio ---------- */
+const PUBLIC_URL='https://dadadamianc.github.io/glow-core/';const APP_URL=PUBLIC_URL;const ICS_URL=PUBLIC_URL+'recordatorios.ics';
+const UA=navigator.userAgent;const DEV=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(UA)?'android':'desktop';
+const ON_WEB=/github\.io$/.test(location.hostname);
+const STANDALONE=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;renderAjustes()});addEventListener('appinstalled',()=>{bip=null;toast('¡Glow Core quedó instalada!');renderAjustes()});
+let desk=null,installState='unavailable',notifState='unavailable';
+const ICON_SVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3d6ff"/><stop offset="1" stop-color="#ffc6de"/></linearGradient><radialGradient id="orb" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#fff3f8"/><stop offset=".55" stop-color="#ff9cc7"/><stop offset="1" stop-color="#d9578f"/></radialGradient></defs><rect width="256" height="256" rx="60" fill="url(#bg)"/><circle cx="128" cy="132" r="80" fill="#fff" opacity=".35"/><circle cx="128" cy="132" r="64" fill="url(#orb)"/><path d="M128 84c4.5 24 9 28.5 33 33-24 4.5-28.5 9-33 33-4.5-24-9-28.5-33-33 24-4.5 28.5-9 33-33Z" fill="#8a1c4a"/><path d="M196 46c2.5 12 4.5 14 16 16.5-11.5 2.5-13.5 4.5-16 16.5-2.5-12-4.5-14-16-16.5 11.5-2.5 13.5-4.5 16-16.5Z" fill="#fff"/><path d="M58 52c1.8 8.5 3.2 10 11.5 11.8-8.3 1.8-9.7 3.3-11.5 11.8-1.8-8.5-3.2-10-11.5-11.8 8.3-1.8 9.7-3.3 11.5-11.8Z" fill="#ffe39a"/><circle cx="62" cy="200" r="6" fill="#fff"/></svg>';
+function drawIcon(){return new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;c.getContext('2d').drawImage(im,0,0,256,256);res(c.toDataURL('image/png'))};im.onerror=()=>res(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ICON_SVG)})}
+async function initDesk(){if(!window.claude||!window.claude.use)return;try{desk=await claude.use('desktop')}catch(e){desk=null}
+ try{installState=(await desk?.install?.state())||'unavailable'}catch(e){}
+ if(desk?.app?.dock){drawIcon().then(u=>{if(u)desk.app.dock.setIcon(u).catch(()=>{})})}
+ if(desk?.notification){try{notifState=await desk.permissions.state('notifications')}catch(e){}}
+ renderAjustes()}
+const tKey=()=>{const n=new Date();return n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate())};
+function deskRemind(){if(!desk?.notification||notifState!=='granted')return;const t=todayIdx();if(t<0||t>55)return;const d=day(t),now=new Date(),[hh,mi]=(st.settings.time||'18:00').split(':').map(Number);const key=tKey();
+ if(d.kind!=='rest'&&!isDone(t)&&now.getHours()*60+now.getMinutes()>=hh*60+mi&&st.settings.notif!==key){st.settings.notif=key;save();desk.notification.show({body:'¡Hora de brillar! Hoy toca '+d.title+' ('+d.mins+' min).'}).catch(()=>{})}
+ const uc=upcomingCheck();if(uc&&uc.in===2&&now.getHours()>=9&&st.settings.notifC!==key){st.settings.notifC=key;save();desk.notification.show({body:'Pasado mañana es tu control: pásate por una droguería para pesarte.'}).catch(()=>{})}}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('#obF [data-g]');if(!b)return;obG=b.dataset.g;sfx('pop');document.querySelectorAll('#obF [data-g]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)})});
+document.addEventListener('submit',e=>{if(e.target.id!=='obF')return;e.preventDefault();const n=$('#obN').value.trim().slice(0,24);if(!n){$('#obN').focus();return}if(!obG){toast('Elige cómo te identificas');return}st.settings.nick=n;st.settings.gender=obG;save();renderAll();nextCel()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act],[data-ex],[data-day],[data-f],[data-feel],[data-delph],[data-cal]');if(!a)return;
+ if(a.dataset.cal!==undefined){st.settings.calOk=true;save();return}
+ if(a.dataset.ex){e.preventDefault();exModal(a.dataset.ex);return}
+ if(a.dataset.day){sel=+a.dataset.day===todayIdx()?null:+a.dataset.day;location.hash='#hoy';renderHoy();scrollTo(0,0);return}
+ if(a.dataset.f){filt=a.dataset.f;renderEx();return}
+ if(a.dataset.feel){const i=a.dataset.i;if(st.done[i]){st.done[i].feel=a.dataset.feel;save()}const n=Object.values(st.done).filter(d=>d.feel==='duro').length;sfx('pop');nextCel();toast(a.dataset.feel==='duro'?(n>=2?'Usa la versión más fácil de cada ejercicio (botón Ver). Lo importante es no parar.':'Es normal al principio. Mañana se siente mejor.'):a.dataset.feel==='facil'?'¡Bien! Haz cada repetición más lenta y controlada para subir la exigencia.':'¡Así se hace!');return}
+ if(a.dataset.delph){const id=a.dataset.delph;if(photoCol&&!id.startsWith('l')){photoCol.doc(id).delete().catch(()=>toast('No se pudo borrar.'))}else{photos=photos.filter(p=>p.id!==id);try{localStorage.setItem(LS+'p',JSON.stringify(photos))}catch(er){}renderProg()}return}
+ const act=a.dataset.act,i=sel!=null?sel:Math.max(0,Math.min(55,todayIdx()));
+ if(act==='play')startPlayer(i);
+ else if(act==='markall'){complete(i);renderAll();afterComplete(i)}
+ else if(act==='celnext'){sfx('pop');nextCel()}
+ else if(act==='install'){if(desk?.install)desk.install.request().then(r=>{if(r==='installed')toast('¡Listo! Glow Core se está instalando en este computador.')}).catch(()=>toast('No se pudo instalar desde aquí.'))}
+ else if(act==='pwainstall'){if(bip){bip.prompt();bip.userChoice.then(()=>{bip=null;renderAjustes()}).catch(()=>{})}}
+ else if(act==='notif'){if(desk?.permissions)desk.permissions.request(['notifications']).then(m=>{notifState=m.notifications;renderAjustes();if(notifState==='granted')toast('Notificaciones activadas.')}).catch(()=>toast('No se pudieron activar.'))}
+ else if(act==='copyurl'){try{navigator.clipboard.writeText(APP_URL).then(()=>toast('Enlace copiado. Compártelo con quien quieras.'),()=>toast('Mantén presionado el enlace para copiarlo.'))}catch(er){toast('Mantén presionado el enlace para copiarlo.')}}
+ else if(act==='undo'){delete st.done[i];st.checks[i]=[];save();renderAll()}
+ else if(act==='today'){e.preventDefault();sel=null;renderHoy()}
+ else if(act==='checkin')checkinModal(+a.dataset.c);
+ else if(act==='reset')openMd(`<div class="hd"><h2>¿Reiniciar el reto?</h2><button class="x" data-close aria-label="Cerrar">×</button></div><p>Se borran los días hechos, checks y controles registrados. Las fotos se conservan.</p><div style="display:flex;gap:10px;margin-top:14px"><button class="btn p" data-act="doreset">Sí, reiniciar</button><button class="btn" data-close>Cancelar</button></div>`);
+ else if(act==='doreset'){const s=st.settings,start=st.start;st=defSt();st.settings=s;st.start=start;save();closeMd();renderAll();toast('Reto reiniciado.')}
+});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.ck){const i=sel!=null?sel:Math.max(0,Math.min(55,todayIdx()));const d=day(i);let c=st.checks[i]||(st.checks[i]=[]);if(t.checked){if(!c.includes(t.dataset.ck))c.push(t.dataset.ck)}else{st.checks[i]=c.filter(x=>x!==t.dataset.ck);delete st.done[i]}
+  if(t.checked)sfx('pop');if(d.items.every(x=>(st.checks[i]||[]).includes(x.id))&&!st.done[i]){complete(i);save();renderAll();afterComplete(i);return}save();renderAll();return}
+ if(t.id==='sTime'){st.settings.time=t.value||'18:00';save();renderAjustes()}
+ else if(t.id==='sNick'){st.settings.nick=t.value.trim().slice(0,24);save();renderHeader()}
+ else if(t.id==='sGen'){st.settings.gender=t.value||null;save();renderHeader()}
+ else if(t.id==='sVoice'){st.settings.voice=t.checked;save()}
+ else if(t.id==='sSound'){st.settings.sound=t.checked;save()}
+ else if(t.id==='sStart'){if(/^\d{4}-\d{2}-\d{2}$/.test(t.value)){st.start=t.value;save();renderAll();renderCiencia()}else toast('Usa el formato 2026-12-01')}});
+
+/* ---------- navegación ---------- */
+const VIEWS=['hoy','plan','progreso','ejercicios','ciencia','ajustes'];
+function route(){let v=(location.hash||'#hoy').slice(1);if(!VIEWS.includes(v))v='hoy';VIEWS.forEach(x=>{$('#v-'+x).classList.toggle('on',x===v);document.querySelector(`nav a[data-v="${x}"]`).classList.toggle('on',x===v)});if(v==='progreso')drawW();scanFigs()}
+addEventListener('hashchange',route);
+renderAll();renderEx();renderCiencia();route();
+function showSplash(){const sp=$('#splash');if(!sp)return;const nm=st.settings.nick||meName||'';if(st.settings.gender){$('#spT').textContent=welcome()+' a Glow Core';$('#spW').textContent=nm?nm+' ✦':''}const t=todayIdx();if(t>=0&&t<56){const d=day(t);$('#spS').textContent='Día '+(t+1)+' de 56 · '+d.title}splashT=setTimeout(hideSplash,RM?600:2600);sp.addEventListener('click',hideSplash)}
+let splashT,splashDone=false;const splashQ=[];
+function hideSplash(){if(splashDone)return;splashDone=true;clearTimeout(splashT);const sp=$('#splash');sp&&sp.classList.add('bye');setTimeout(()=>{sp&&sp.remove();splashQ.splice(0).forEach(f=>f())},450)}
+function afterSplash(f){if(splashDone)setTimeout(f,100);else splashQ.push(f)}
+showSplash();
+initSync();initDesk();
+if(!(window.claude&&window.claude.use))afterSplash(checkIntro);else setTimeout(()=>{if(!syncReady){syncReady=true;afterSplash(checkIntro)}},10000);
+setInterval(()=>{if(!P)renderHeader();deskRemind()},60000);
 }
 </script>
 </body>

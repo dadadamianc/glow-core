@@ -1,15 +1,33 @@
 {
-  "name": "Glow Core",
-  "short_name": "Glow Core",
-  "description": "Tu plan de 8 semanas para un abdomen firme y una cintura definida.",
-  "start_url": "./?go=1",
-  "scope": "./",
-  "display": "browser",
-  "background_color": "#ffd9e9",
-  "theme_color": "#ffd9e9",
-  "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
-  ]
+ "name": "Glow Core",
+ "short_name": "Glow Core",
+ "description": "Plan de 8 semanas en casa para un abdomen firme y una cintura definida.",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#fff8fb",
+ "theme_color": "#ffd9e9",
+ "lang": "es",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
 }
