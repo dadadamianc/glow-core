@@ -48,7 +48,7 @@ a{color:var(--lild)}
 .hello{font-weight:700;color:var(--mut)}
 .tag{font-weight:600;margin-top:4px}
 .stats{display:flex;gap:10px;flex-wrap:wrap}
-.stat{background:var(--bg);border-radius:20px;padding:8px 16px;min-width:92px}
+.stat{background:var(--bg);border-radius:20px;padding:10px 16px;min-width:92px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .stat b{display:block;font:700 30px/1.05 Fredoka,sans-serif;color:var(--pinkd)}
 .stat span{font-size:13px;color:var(--mut);font-weight:700}
 .dots{display:grid;grid-template-columns:repeat(28,minmax(0,1fr));gap:5px;max-width:720px;margin-top:18px;position:relative}
@@ -520,7 +520,7 @@ async function initSync(){if(!window.claude||!window.claude.use)return;try{const
 let sel=null,filt='todos';
 function renderHeader(){const t=todayIdx(),w=Math.max(1,Math.min(8,Math.floor(Math.max(0,t)/7)+1));$('#hello').textContent='Hola, '+(st.settings.nick||meName||'tú');
  $('#phaseLine').textContent=t<0?'Arrancas el '+fmt(startD(),{day:'numeric',month:'long'}):t>55?'¡Reto completado! Brillaste 8 semanas':'Semana '+w+' de 8 · Fase '+PH[w-1].n+' · Día '+(t+1)+' de 56';
- const tot=trainDays();$('#stats').innerHTML=`<div class="stat"><b>${streak()}</b><span>racha</span></div><div class="stat"><b>${doneCount()}/${tot}</b><span>entrenos</span></div><div class="stat"><b>${minutes()}</b><span>minutos</span></div>`;
+ const tot=trainDays();$('#stats').innerHTML=`<div class="stat"><b>${streak()}</b><span>Racha</span></div><div class="stat"><b>${doneCount()}/${tot}</b><span>Entrenos</span></div><div class="stat"><b>${minutes()}</b><span>Minutos</span></div>`;
  let h='';for(let i=0;i<56;i++){const k=day(i).kind;const c=isDone(i)?'d':i===t?'t':k==='rest'?'r':i<t?'m':'';h+=`<button type="button" class="dot ${c}${sel===i?' sel':''}" data-day="${i}" title="Día ${i+1}" aria-label="Ver día ${i+1}"></button>`}$('#dots').innerHTML=h}
 
 function upcomingCheck(){const t=todayIdx();for(const c of CHECKS){const logged=st.weights.some(w=>w.d===c);if(logged)continue;if(c<=t&&t-c<=4)return{c,in:c-t};if(c>t&&c-t<=2)return{c,in:c-t}}return null}
@@ -736,7 +736,7 @@ function deskRemind(){if(!desk?.notification||notifState!=='granted')return;cons
  const uc=upcomingCheck();if(uc&&uc.in===2&&now.getHours()>=9&&st.settings.notifC!==key){st.settings.notifC=key;save();desk.notification.show({body:'Pasado mañana es tu control: pásate por una droguería para pesarte.'}).catch(()=>{})}}
 
 /* ---------- cuentas (versión pública): Google o correo con Firebase ---------- */
-const APP_VER='7';
+const APP_VER='8';
 let FB=null,fbUser=null,fbRef=null,fbPhotos=null,fbUnsub=null,fbUnsubP=null;
 const loadJS=src=>new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=src;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
 async function initFirebase(){if(!ON_WEB)return false;let cfg;try{const r=await fetch('firebase-config.json',{cache:'no-store'});if(!r.ok)return false;cfg=await r.json()}catch(e){return false}
