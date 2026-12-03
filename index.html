@@ -617,7 +617,7 @@ function renderAjustes(){const s=st.settings;const t=s.time||'18:00';const e=dDa
  <label class="sw">Voz que anuncia cada ejercicio<input type="checkbox" id="sVoice" ${s.voice?'checked':''}></label>
  <label class="sw">Pitidos en los últimos 3 segundos<input type="checkbox" id="sSound" ${s.sound?'checked':''}></label>
  <label>Fecha de inicio del reto<input type="text" id="sStart" value="${esc(st.start)}" inputmode="numeric"><span class="hint">Formato año-mes-día. Cámbiala solo si quieres reiniciar el reto en otra fecha.</span></label>
- <button class="btn" data-act="reset" style="align-self:flex-start">Reiniciar progreso</button><p class="hint">Glow Core versión ${APP_VER}</p></div></div>`}
+ <button class="btn" data-act="reset" style="align-self:flex-start">Reiniciar progreso</button><p class="hint">Glow Core versión ${APP_LABEL}</p></div></div>`}
 
 function renderAll(){if(!st)return;renderHeader();renderHoy();renderPlan();renderProg();renderAjustes()}
 
@@ -736,7 +736,7 @@ function deskRemind(){if(!desk?.notification||notifState!=='granted')return;cons
  const uc=upcomingCheck();if(uc&&uc.in===2&&now.getHours()>=9&&st.settings.notifC!==key){st.settings.notifC=key;save();desk.notification.show({body:'Pasado mañana es tu control: pásate por una droguería para pesarte.'}).catch(()=>{})}}
 
 /* ---------- cuentas (versión pública): Google o correo con Firebase ---------- */
-const APP_VER='8';
+const APP_VER='8',APP_LABEL='1.2.1';
 let FB=null,fbUser=null,fbRef=null,fbPhotos=null,fbUnsub=null,fbUnsubP=null;
 const loadJS=src=>new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=src;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
 async function initFirebase(){if(!ON_WEB)return false;let cfg;try{const r=await fetch('firebase-config.json',{cache:'no-store'});if(!r.ok)return false;cfg=await r.json()}catch(e){return false}
