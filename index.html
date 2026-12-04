@@ -649,6 +649,8 @@ function renderAjustes(){const s=st.settings;const t=s.time||'18:00';const e=dDa
  <label>Fecha de inicio del reto<input type="text" id="sStart" value="${esc(st.start)}" inputmode="numeric"><span class="hint">Formato año-mes-día. Cámbiala solo si quieres reiniciar el reto en otra fecha.</span></label></div>
  <div class="form"><div class="prefbox"><b>Sonido durante el entreno</b><span class="hint">La voz y los pitidos suenan encima de tu música, sin pausarla.</span></div>
  <label class="sw">Voz que anuncia cada ejercicio<input type="checkbox" id="sVoice" ${s.voice?'checked':''}></label>
+ <label class="sw">Bajar la música cuando habla el entrenador<input type="checkbox" id="sDuck" ${s.duck?'checked':''}></label>
+ <p class="hint" style="margin-top:-8px">Experimental: depende de tu iPhone o iPad. Si al activarlo dejas de oír al entrenador, apágalo.</p>
  <label class="sw">Pitidos en los últimos 3 segundos<input type="checkbox" id="sSound" ${s.sound?'checked':''}></label>
  <div class="prefbox"><b>Empezar de cero</b><span class="hint">Borra tus entrenos, checks y controles. Tu nombre y tus avisos se conservan.</span><button class="btn" data-act="reset" style="align-self:flex-start;margin-top:8px">Reiniciar progreso</button></div>
  <p class="hint" style="margin-top:auto">Glow Core versión ${APP_LABEL}</p></div></div></div>`}
@@ -677,7 +679,7 @@ try{if(!window.claude){const p=localStorage.getItem(LS+'p');if(p)photos=JSON.par
 /* ---------- reproductor con cronómetro ---------- */
 let P=null,wake=null,AC=null,MASTER=null;
 const mf=m=>440*2**((m-69)/12);
-function ac(){try{try{if(navigator.audioSession&&navigator.audioSession.type!=='ambient')navigator.audioSession.type='ambient'}catch(e){}if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();MASTER=AC.createGain();MASTER.gain.value=.9;const dl=AC.createDelay();dl.delayTime.value=.14;const fb=AC.createGain();fb.gain.value=.22;const wet=AC.createGain();wet.gain.value=.28;MASTER.connect(AC.destination);MASTER.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(AC.destination)}if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+function ac(){try{try{if(navigator.audioSession&&!vDuckOn&&navigator.audioSession.type!=='ambient')navigator.audioSession.type='ambient'}catch(e){}if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();MASTER=AC.createGain();MASTER.gain.value=.9;const dl=AC.createDelay();dl.delayTime.value=.14;const fb=AC.createGain();fb.gain.value=.22;const wet=AC.createGain();wet.gain.value=.28;MASTER.connect(AC.destination);MASTER.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(AC.destination)}if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
 document.addEventListener('pointerdown',()=>ac(),{passive:true});
 function tone(f,t0,dur,vol,type,f2){const c=AC,o=c.createOscillator(),h=c.createOscillator(),g=c.createGain(),hg=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+dur*.8);h.type='sine';h.frequency.setValueAtTime(f*3,t0);hg.gain.value=.12;o.connect(g);h.connect(hg);hg.connect(g);g.connect(MASTER);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.012);g.gain.exponentialRampToValueAtTime(.0006,t0+dur);o.start(t0);h.start(t0);o.stop(t0+dur+.05);h.stop(t0+dur+.05)}
 const seq=(ms,gap,dur,vol,type,at=0)=>{const t=AC.currentTime+.02+at;ms.forEach((m,j)=>{if(Array.isArray(m))m.forEach(x=>tone(mf(x),t+j*gap,dur,vol*.7,type));else tone(mf(m),t+j*gap,dur,vol,type)})};
@@ -699,12 +701,13 @@ const sfx=(k,a)=>{if(!st.settings.sound)return;try{if(!ac())return;SFX[k](a)}cat
 const CHEERS=['¡Vamos, tú puedes!','¡Eso es, sigue así!','¡Ya vas por la mitad!','¡Qué bien lo haces!','¡No pares, estás brillando!','¡Fuerza, ya casi!'];
 const say=()=>{};
 /* Voz del entrenador: audios grabados que se mezclan con tu música (Web Audio, sin pausar Spotify) */
-const VOZ_V='1',VB=new Map();let vSrcs=[],vSeq=0,vGain=null;
+const VOZ_V='1',VB=new Map();let vSrcs=[],vSeq=0,vGain=null;var vDuckOn=false,vDuckT=0;
+function vDuck(on){const as=navigator.audioSession;if(!as)return;try{if(on&&st.settings.duck){clearTimeout(vDuckT);vDuckOn=true;if(as.type!=='transient')as.type='transient'}else if(!on){clearTimeout(vDuckT);vDuckT=setTimeout(()=>{vDuckOn=false;try{if(as.type!=='ambient')as.type='ambient'}catch(e){}},350)}}catch(e){}}
 const TIDX={'Abdomen plano':0,'Cardio quema + piernas':1,'Cintura y oblicuos':2,'Movilidad activa':3,'Glúteos y cuerpo completo':4,'HIIT + reto abdominal':5,'Descanso':6};
 const LK={'Arranca el circuito':'l_arranca','Descanso':'descansa','Descanso entre rondas':'l_entre','Ponte de pie':'l_depie','Respira':'l_respira','Vuelta a la calma':'l_calma','Siguiente estiramiento':'l_estira','Descanso · viene media ronda extra':'l_media','Prepárate para el reto final':'l_reto'};
 function vLoad(k){if(VB.has(k))return VB.get(k);const a=ac();if(!a)return Promise.resolve(null);const p=fetch('voz/'+k+'.m4a?v='+VOZ_V).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((res,rej)=>{try{const q=a.decodeAudioData(b,res,rej);if(q&&q.then)q.then(res,rej)}catch(e){rej(e)}})).catch(()=>{VB.delete(k);return null});VB.set(k,p);return p}
-function vStop(){vSeq++;vSrcs.forEach(s=>{try{s.stop()}catch(e){}});vSrcs=[]}
-async function sayK(keys){if(!st.settings.voice||!keys||!keys.length)return;const a=ac();if(!a)return;vStop();const my=vSeq;const bufs=await Promise.all(keys.map(vLoad));if(my!==vSeq)return;if(!vGain){vGain=a.createGain();vGain.gain.value=1;vGain.connect(a.destination)}let t=a.currentTime+.04;bufs.forEach(b=>{if(!b)return;const s=a.createBufferSource();s.buffer=b;s.connect(vGain);s.start(t);t+=b.duration+.07;vSrcs.push(s)})}
+function vStop(){vSeq++;vSrcs.forEach(s=>{try{s.onended=null;s.stop()}catch(e){}});vSrcs=[];vDuck(false)}
+async function sayK(keys){if(!st.settings.voice||!keys||!keys.length)return;const a=ac();if(!a)return;vStop();const my=vSeq;const bufs=await Promise.all(keys.map(vLoad));if(my!==vSeq)return;if(!vGain){vGain=a.createGain();vGain.gain.value=1;vGain.connect(a.destination)}if(st.settings.duck)vDuck(true);let t=a.currentTime+(st.settings.duck?.18:.04),last=null;bufs.forEach(b=>{if(!b)return;const s=a.createBufferSource();s.buffer=b;s.connect(vGain);s.start(t);t+=b.duration+.07;vSrcs.push(s);last=s});if(last&&st.settings.duck)last.onended=()=>{if(my===vSeq)vDuck(false)}}
 function vKeysDay(d){const ks=new Set(['fin','cambia','diez','c0','c1','c2','c3','c4','c5','empezamos','dia_'+(d.i+1),'t_'+(TIDX[d.title]??0)]);d.steps.forEach(s=>{ks.add('ex_'+s.ex);if(s.k!=='work')ks.add(LK[s.lab]||'sigue')});return[...ks]}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&AC.state!=='running'){try{AC.resume()}catch(e){}}});
 function startPlayer(i){const d=day(i);P={i,d,S:d.steps,j:0,end:0,left:0,paused:false,cnt:{},half:false,last:-1};ac();vKeysDay(d).forEach(vLoad);$('#pl').classList.add('on');document.body.style.overflow='hidden';try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>wake=w).catch(()=>{})}catch(e){}sfx('start');goStep(0)}
@@ -779,7 +782,7 @@ function deskRemind(){if(!desk?.notification||notifState!=='granted')return;cons
  const uc=upcomingCheck();if(uc&&uc.in===2&&now.getHours()>=9&&st.settings.notifC!==key){st.settings.notifC=key;save();desk.notification.show({body:'Pasado mañana es tu control: pásate por una droguería para pesarte.'}).catch(()=>{})}}
 
 /* ---------- cuentas (versión pública): Google o correo con Firebase ---------- */
-const APP_VER='9',APP_LABEL='1.3.1';
+const APP_VER='10',APP_LABEL='1.4.0';
 let FB=null,fbUser=null,fbRef=null,fbPhotos=null,fbUnsub=null,fbUnsubP=null;
 const loadJS=src=>new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=src;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
 async function initFirebase(){if(!ON_WEB)return false;let cfg;try{const r=await fetch('firebase-config.json',{cache:'no-store'});if(!r.ok)return false;cfg=await r.json()}catch(e){return false}
@@ -858,6 +861,7 @@ document.addEventListener('change',e=>{const t=e.target;if(t.dataset.ck){const i
  else if(t.id==='sNick'){st.settings.nick=t.value.trim().slice(0,24);save();renderHeader()}
  else if(t.id==='sGen'){st.settings.gender=t.value||null;save();renderHeader()}
  else if(t.id==='sVoice'){st.settings.voice=t.checked;save()}
+ else if(t.id==='sDuck'){st.settings.duck=t.checked;save();if(t.checked){ac();sayK(['c0']);toast('Escucha: si tu música baja un poco mientras habla, funciona.')}}
  else if(t.id==='sSound'){st.settings.sound=t.checked;save()}
  else if(t.id==='sStart'){if(/^\d{4}-\d{2}-\d{2}$/.test(t.value)){st.start=t.value;save();renderAll();renderCiencia()}else toast('Usa el formato 2026-12-01')}});
 

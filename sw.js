@@ -1,8 +1,7 @@
-const C='glowcore-v12';
+const C='glowcore-v13';
 const A=['./','index.html','manifest.json','icon-180.png','icon-192.png','icon-512.png','logo.svg'];
 const CACHE_HOSTS=['fonts.googleapis.com','fonts.gstatic.com','www.gstatic.com'];
-// v12: ajuste visual sin cambio de versión -> se aplica solo (skipWaiting). Quitar en la próxima versión.
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A.map(u=>new Request(u,{cache:'reload'})))))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
