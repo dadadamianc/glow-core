@@ -1,4 +1,4 @@
-const C='glowcore-v13';
+const C='glowcore-v14';
 const A=['./','index.html','manifest.json','icon-180.png','icon-192.png','icon-512.png','logo.svg'];
 const CACHE_HOSTS=['fonts.googleapis.com','fonts.gstatic.com','www.gstatic.com'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A.map(u=>new Request(u,{cache:'reload'})))))});
