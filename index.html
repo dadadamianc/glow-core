@@ -179,7 +179,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 #pl.rest{background:var(--lilt)}
 #pl .bar{height:6px;background:var(--line)}#pl .bar i{display:block;height:100%;background:var(--pink);width:0;border-radius:0 6px 6px 0}
 #pl .ph1{display:flex;justify-content:space-between;align-items:center;padding:12px max(4vw,16px);gap:10px}
-#pl .lbl{font-weight:800;font-size:17px;color:var(--mut)}
+#pl .vol{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--card2);border-radius:999px;padding:7px 14px;color:var(--mut);flex:none}#pl .vol svg{width:18px;height:18px;flex:none}#pl .vol input{-webkit-appearance:none;appearance:none;width:clamp(90px,22vw,170px);height:6px;border-radius:99px;background:linear-gradient(90deg,var(--pink) 0 var(--v,70%),var(--line) var(--v,70%) 100%);outline:none;margin:0;cursor:pointer}#pl .vol input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--pink);box-shadow:0 2px 6px rgba(61,36,67,.25)}#pl .vol input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--pink)}#pl .vol input:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--pink)}#pl .lbl{font-weight:800;font-size:17px;color:var(--mut)}
 #pl .body{flex:1;display:grid;gap:10px;padding:0 max(4vw,16px);grid-template-rows:minmax(0,1fr) auto;max-width:1000px;width:100%;margin:0 auto;overflow:hidden}
 @media(min-width:861px){#pl .body{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:1fr;align-items:center}}
 #pl .fbx{background:var(--card);border-radius:28px;min-height:0;height:100%;display:flex;align-items:center}
@@ -312,7 +312,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 <div id="pl" role="dialog" aria-label="Entrenamiento">
   <div class="bar"><i id="plBar"></i></div>
-  <div class="ph1"><span class="lbl" id="plLbl"></span><button class="x" id="plX" aria-label="Salir del entrenamiento">×</button></div>
+  <div class="ph1"><span class="lbl" id="plLbl"></span><label class="vol" title="Volumen del entrenador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/></svg><input type="range" id="plVol" min="0" max="100" step="1" value="70" aria-label="Volumen del entrenador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></label><button class="x" id="plX" aria-label="Salir del entrenamiento">×</button></div>
   <div class="body">
     <div class="fbx" id="plFig"></div>
     <div class="side">
@@ -649,7 +649,7 @@ function renderAjustes(){const s=st.settings;const t=s.time||'18:00';const e=dDa
  <label>Fecha de inicio del reto<input type="text" id="sStart" value="${esc(st.start)}" inputmode="numeric"><span class="hint">Formato año-mes-día. Cámbiala solo si quieres reiniciar el reto en otra fecha.</span></label></div>
  <div class="form"><div class="prefbox"><b>Sonido durante el entreno</b><span class="hint">La voz y los pitidos suenan encima de tu música, sin pausarla.</span></div>
  <label class="sw">Voz que anuncia cada ejercicio<input type="checkbox" id="sVoice" ${s.voice?'checked':''}></label>
- <label>Volumen del entrenador<select id="sVvol" class="sel">${['Normal','Alto','Máximo'].map((n,k)=>`<option value="${k}" ${(s.vvol??1)===k?'selected':''}>${n}</option>`).join('')}</select><span class="hint">Sube la voz por encima de tu música para que se distinga mejor. Tócalo y escucha una prueba.</span></label>
+
  <label class="sw">Pitidos en los últimos 3 segundos<input type="checkbox" id="sSound" ${s.sound?'checked':''}></label>
  <div class="prefbox"><b>Empezar de cero</b><span class="hint">Borra tus entrenos, checks y controles. Tu nombre y tus avisos se conservan.</span><button class="btn" data-act="reset" style="align-self:flex-start;margin-top:8px">Reiniciar progreso</button></div>
  <p class="hint" style="margin-top:auto">Glow Core versión ${APP_LABEL}</p></div></div></div>`}
@@ -700,16 +700,19 @@ const sfx=(k,a)=>{if(!st.settings.sound)return;try{if(!ac())return;SFX[k](a)}cat
 const CHEERS=['¡Vamos, tú puedes!','¡Eso es, sigue así!','¡Ya vas por la mitad!','¡Qué bien lo haces!','¡No pares, estás brillando!','¡Fuerza, ya casi!'];
 const say=()=>{};
 /* Voz del entrenador: audios grabados que se mezclan con tu música (Web Audio, sin pausar Spotify) */
-const VOZ_V='1',VB=new Map();let vSrcs=[],vSeq=0,vGain=null;var vDuckOn=false,vDuckT=0;const VOLS=[1.2,2.4,3.6];
+const VOZ_V='1',VB=new Map();let vSrcs=[],vSeq=0,vGain=null;var vDuckOn=false,vDuckT=0;const vVol=()=>Math.max(0,Math.min(100,st.settings.vvolp??70))/100*3.6;
 function vDuck(on){const as=navigator.audioSession;if(!as)return;try{if(on&&st.settings.duck){clearTimeout(vDuckT);vDuckOn=true;if(as.type!=='transient')as.type='transient'}else if(!on){clearTimeout(vDuckT);vDuckT=setTimeout(()=>{vDuckOn=false;try{if(as.type!=='ambient')as.type='ambient'}catch(e){}},350)}}catch(e){}}
 const TIDX={'Abdomen plano':0,'Cardio quema + piernas':1,'Cintura y oblicuos':2,'Movilidad activa':3,'Glúteos y cuerpo completo':4,'HIIT + reto abdominal':5,'Descanso':6};
 const LK={'Arranca el circuito':'l_arranca','Descanso':'descansa','Descanso entre rondas':'l_entre','Ponte de pie':'l_depie','Respira':'l_respira','Vuelta a la calma':'l_calma','Siguiente estiramiento':'l_estira','Descanso · viene media ronda extra':'l_media','Prepárate para el reto final':'l_reto'};
 function vLoad(k){if(VB.has(k))return VB.get(k);const a=ac();if(!a)return Promise.resolve(null);const p=fetch('voz/'+k+'.m4a?v='+VOZ_V).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((res,rej)=>{try{const q=a.decodeAudioData(b,res,rej);if(q&&q.then)q.then(res,rej)}catch(e){rej(e)}})).catch(()=>{VB.delete(k);return null});VB.set(k,p);return p}
 function vStop(){vSeq++;vSrcs.forEach(s=>{try{s.onended=null;s.stop()}catch(e){}});vSrcs=[];vDuck(false)}
-async function sayK(keys){if(!st.settings.voice||!keys||!keys.length)return;const a=ac();if(!a)return;vStop();const my=vSeq;const bufs=await Promise.all(keys.map(vLoad));if(my!==vSeq)return;if(!vGain){const c=a.createDynamicsCompressor();c.threshold.value=-26;c.knee.value=8;c.ratio.value=5;c.attack.value=.003;c.release.value=.15;const lim=a.createDynamicsCompressor();lim.threshold.value=-1.5;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.001;lim.release.value=.08;vGain=a.createGain();vGain.connect(c);c.connect(lim);lim.connect(a.destination)}vGain.gain.value=VOLS[st.settings.vvol??1];let t=a.currentTime+.04,last=null;bufs.forEach(b=>{if(!b)return;const s=a.createBufferSource();s.buffer=b;s.connect(vGain);s.start(t);t+=b.duration+.07;vSrcs.push(s);last=s});}
+async function sayK(keys){if(!st.settings.voice||!keys||!keys.length)return;const a=ac();if(!a)return;vStop();const my=vSeq;const bufs=await Promise.all(keys.map(vLoad));if(my!==vSeq)return;if(!vGain){const c=a.createDynamicsCompressor();c.threshold.value=-26;c.knee.value=8;c.ratio.value=5;c.attack.value=.003;c.release.value=.15;const lim=a.createDynamicsCompressor();lim.threshold.value=-1.5;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.001;lim.release.value=.08;vGain=a.createGain();vGain.connect(c);c.connect(lim);lim.connect(a.destination)}vGain.gain.value=vVol();let t=a.currentTime+.04,last=null;bufs.forEach(b=>{if(!b)return;const s=a.createBufferSource();s.buffer=b;s.connect(vGain);s.start(t);t+=b.duration+.07;vSrcs.push(s);last=s});}
 function vKeysDay(d){const ks=new Set(['fin','cambia','diez','c0','c1','c2','c3','c4','c5','empezamos','dia_'+(d.i+1),'t_'+(TIDX[d.title]??0)]);d.steps.forEach(s=>{ks.add('ex_'+s.ex);if(s.k!=='work')ks.add(LK[s.lab]||'sigue')});return[...ks]}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&AC.state!=='running'){try{AC.resume()}catch(e){}}});
-function startPlayer(i){const d=day(i);P={i,d,S:d.steps,j:0,end:0,left:0,paused:false,cnt:{},half:false,last:-1};ac();vKeysDay(d).forEach(vLoad);$('#pl').classList.add('on');document.body.style.overflow='hidden';try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>wake=w).catch(()=>{})}catch(e){}sfx('start');goStep(0)}
+function syncVol(){const r=$('#plVol');if(!r)return;const v=Math.round(st.settings.vvolp??70);r.value=v;r.style.setProperty('--v',v+'%')}
+$('#plVol').addEventListener('input',e=>{const v=+e.target.value;st.settings.vvolp=v;e.target.style.setProperty('--v',v+'%');if(vGain&&AC)try{vGain.gain.setTargetAtTime(vVol(),AC.currentTime,.03)}catch(x){vGain.gain.value=vVol()}});
+$('#plVol').addEventListener('change',()=>{save();if(P&&P.paused)sayK(['c1'])});
+function startPlayer(i){syncVol();const d=day(i);P={i,d,S:d.steps,j:0,end:0,left:0,paused:false,cnt:{},half:false,last:-1};ac();vKeysDay(d).forEach(vLoad);$('#pl').classList.add('on');document.body.style.overflow='hidden';try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>wake=w).catch(()=>{})}catch(e){}sfx('start');goStep(0)}
 const resetIco=()=>{$('#plIco').innerHTML='<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';$('#plPlay').setAttribute('aria-label','Pausar')};
 function goStep(j){if(j<0)j=0;if(j>=P.S.length)return finish();P.j=j;const s=P.S[j];P.left=s.t;P.end=performance.now()+s.t*1000;P.half=false;P.last=-1;const e=EX[s.ex];
  $('#pl').classList.toggle('rest',s.k!=='work');$('#plLbl').textContent=s.lab;$('#plName').textContent=s.k==='work'?e.n:s.k==='prep'?'Prepárate: '+e.n:'Sigue: '+e.n;
@@ -781,7 +784,7 @@ function deskRemind(){if(!desk?.notification||notifState!=='granted')return;cons
  const uc=upcomingCheck();if(uc&&uc.in===2&&now.getHours()>=9&&st.settings.notifC!==key){st.settings.notifC=key;save();desk.notification.show({body:'Pasado mañana es tu control: pásate por una droguería para pesarte.'}).catch(()=>{})}}
 
 /* ---------- cuentas (versión pública): Google o correo con Firebase ---------- */
-const APP_VER='11',APP_LABEL='1.5.0';
+const APP_VER='12',APP_LABEL='1.4.0';
 let FB=null,fbUser=null,fbRef=null,fbPhotos=null,fbUnsub=null,fbUnsubP=null;
 const loadJS=src=>new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=src;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
 async function initFirebase(){if(!ON_WEB)return false;let cfg;try{const r=await fetch('firebase-config.json',{cache:'no-store'});if(!r.ok)return false;cfg=await r.json()}catch(e){return false}
@@ -860,7 +863,6 @@ document.addEventListener('change',e=>{const t=e.target;if(t.dataset.ck){const i
  else if(t.id==='sNick'){st.settings.nick=t.value.trim().slice(0,24);save();renderHeader()}
  else if(t.id==='sGen'){st.settings.gender=t.value||null;save();renderHeader()}
  else if(t.id==='sVoice'){st.settings.voice=t.checked;save()}
- else if(t.id==='sVvol'){st.settings.vvol=+t.value;delete st.settings.duck;save();ac();sayK(['c0'])}
  else if(t.id==='sSound'){st.settings.sound=t.checked;save()}
  else if(t.id==='sStart'){if(/^\d{4}-\d{2}-\d{2}$/.test(t.value)){st.start=t.value;save();renderAll();renderCiencia()}else toast('Usa el formato 2026-12-01')}});
 
